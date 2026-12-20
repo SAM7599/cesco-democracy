@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CESCO 민주주의 지부 | 헬다이버즈 2 성인 클랜</title>
+<meta name="claude:search" content="헬다이버즈 2 성인 클랜 '세스코 민주주의 지부'의 한 페이지 홍보 홈페이지입니다. 별이 흐르는 우주 배경 위에 클랜 로고, 지부 소개, 주요 활동, 규칙, 디스코드 합류 버튼이 스크롤로 이어집니다. 남색과 금색의 군사 엠블럼 느낌의 게임 클랜 사이트입니다.">
+
+<meta name="description" content="헬다이버즈 2 성인(19+) 클랜, 세스코 민주주의 지부. 은하계 해충 방역, 저희가 책임집니다.">
+<meta property="og:title" content="CESCO 민주주의 지부 | 헬다이버즈 2 성인 클랜">
+<meta property="og:description" content="은하계 해충 방역, 저희가 책임집니다. 19세 이상 헬다이버 모집 중.">
+<meta property="og:image" content="logo.jpg">
+<link rel="icon" href="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#f5c518; --gold2:#ffdd55; --navy:#060b1f; --navy2:#0d1a3d;
+  --text:#e8ecf5; --muted:#9aa6c2; --line:rgba(245,197,24,.35);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--navy);color:var(--text);font-family:'Noto Sans KR',sans-serif;line-height:1.75;overflow-x:hidden}
+#stars{position:fixed;inset:0;z-index:-2}
+body::before{content:"";position:fixed;inset:0;z-index:-1;
+  background:radial-gradient(ellipse at 50% 0%,rgba(30,70,170,.35),transparent 60%),
+             radial-gradient(ellipse at 50% 120%,rgba(245,197,24,.10),transparent 55%)}
+
+/* 우측 세로 메뉴 */
+nav{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:50;display:flex;flex-direction:column;gap:14px}
+nav a{display:flex;align-items:center;justify-content:flex-end;gap:10px;text-decoration:none;color:var(--muted);font-size:13px;font-weight:500}
+nav a span{opacity:0;transform:translateX(6px);transition:.25s;white-space:nowrap;background:rgba(6,11,31,.8);padding:2px 10px;border-radius:4px}
+nav a i{width:11px;height:11px;border:2px solid var(--gold);transform:rotate(45deg);transition:.25s}
+nav a:hover span,nav a.on span{opacity:1;transform:none;color:var(--gold)}
+nav a.on i{background:var(--gold);box-shadow:0 0 10px var(--gold)}
+
+section{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:110px 24px;position:relative}
+.wrap{max-width:900px;width:100%}
+
+/* 히어로 */
+#home{text-align:center}
+.logo{width:min(440px,78vw);border-radius:50%;box-shadow:0 0 60px rgba(245,197,24,.25),0 0 140px rgba(40,90,220,.35);animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+.badge{display:inline-block;margin-top:28px;padding:4px 14px;border:1px solid var(--gold);color:var(--gold);font-family:'Oswald';letter-spacing:3px;font-size:13px}
+h1{font-family:'Black Han Sans';font-weight:400;font-size:clamp(34px,6vw,62px);margin-top:12px;letter-spacing:1px}
+h1 b{color:var(--gold);font-weight:400}
+.sub{color:var(--muted);margin-top:6px;font-size:clamp(15px,2vw,18px)}
+.scroll{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);color:var(--muted);font-size:12px;letter-spacing:3px;font-family:'Oswald';animation:blink 2s infinite}
+@keyframes blink{50%{opacity:.3}}
+
+/* 공통 제목 */
+.tag{font-family:'Oswald';color:var(--gold);letter-spacing:4px;font-size:14px}
+h2{font-family:'Black Han Sans';font-weight:400;font-size:clamp(28px,4.5vw,44px);margin:6px 0 26px;line-height:1.3}
+p.lead{font-size:clamp(16px,2vw,19px);color:#d6dcea;margin-bottom:14px}
+.hl{color:var(--gold);font-weight:700}
+
+/* 스크롤 등장 */
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s ease}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.15s}.d2{transition-delay:.3s}.d3{transition-delay:.45s}
+
+/* 카드 */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:10px}
+.card{background:linear-gradient(160deg,rgba(13,26,61,.85),rgba(6,11,31,.85));border:1px solid var(--line);border-left:4px solid var(--gold);padding:24px 22px;border-radius:6px}
+.card .ic{font-size:30px}
+.card h3{font-size:19px;margin:8px 0 6px}
+.card p{color:var(--muted);font-size:15px}
+
+/* 규칙 */
+.rules{list-style:none;counter-reset:r;margin-top:6px}
+.rules li{counter-increment:r;display:flex;gap:16px;align-items:flex-start;padding:16px 0;border-bottom:1px dashed rgba(245,197,24,.2);font-size:17px}
+.rules li::before{content:counter(r,decimal-leading-zero);font-family:'Oswald';color:var(--gold);font-size:22px;min-width:38px}
+.rules small{display:block;color:var(--muted);font-size:14px}
+
+/* 합류 */
+#join{text-align:center}
+.btn{display:inline-block;margin-top:24px;padding:16px 46px;background:var(--gold);color:#111;font-weight:900;font-size:18px;border:none;cursor:pointer;
+  clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%);transition:.2s;font-family:'Noto Sans KR'}
+.btn:hover{background:var(--gold2);transform:scale(1.04);box-shadow:0 0 30px rgba(245,197,24,.6)}
+.motto{font-family:'Oswald';letter-spacing:5px;color:var(--muted);margin-top:34px;font-size:13px}
+
+footer{text-align:center;padding:30px 20px 40px;color:#5d6888;font-size:12px;line-height:1.9}
+
+/* 안내창 */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+.modal.open{display:flex}
+.box{background:var(--navy2);border:1px solid var(--gold);max-width:460px;width:100%;padding:30px 26px;border-radius:8px;animation:pop .25s}
+@keyframes pop{from{transform:scale(.9);opacity:0}}
+.box h3{font-family:'Black Han Sans';font-weight:400;font-size:24px;color:var(--gold);margin-bottom:14px}
+.box ul{padding-left:20px;color:#d6dcea;font-size:15px}
+.box ul li{margin:7px 0}
+.box .row{display:flex;gap:10px;margin-top:22px}
+.box .row button{flex:1;padding:12px;font-weight:700;font-size:15px;cursor:pointer;border:1px solid var(--gold);border-radius:4px;font-family:'Noto Sans KR'}
+.ok{background:var(--gold);color:#111}
+.no{background:transparent;color:var(--gold)}
+
+@media(max-width:700px){nav{right:10px}nav a span{display:none}}
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+
+<nav id="menu">
+  <a href="#home"><span>홈</span><i></i></a>
+  <a href="#about"><span>지부 소개</span><i></i></a>
+  <a href="#activity"><span>주요 활동</span><i></i></a>
+  <a href="#rules"><span>지부 규칙</span><i></i></a>
+  <a href="#join"><span>합류하기</span><i></i></a>
+</nav>
+
+<section id="home">
+  <img class="logo" src="logo.jpg" alt="CESCO 민주주의 지부 로고">
+  <div class="badge">HELLDIVERS 2 · 19+ ADULT CLAN</div>
+  <h1><b>CESCO</b> 민주주의 지부</h1>
+  <p class="sub">은하계 해충 방역, 저희가 책임집니다.</p>
+  <div class="scroll">SCROLL ▼</div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="tag rv">01 · ABOUT</div>
+    <h2 class="rv d1">벌레가 있는 곳이라면,<br>어디든 출동합니다.</h2>
+    <p class="lead rv d2">세스코 민주주의 지부는 <span class="hl">헬다이버즈 2</span>를 함께 즐기는 <span class="hl">만 19세 이상 성인 클랜</span>입니다.</p>
+    <p class="lead rv d2">테르미니드든, 오토마톤이든, 일루미네이트든 — 슈퍼 지구의 평화를 위협하는 모든 해충을 깔끔하게 방역하는 것이 저희의 임무입니다.</p>
+    <p class="lead rv d3">실력보다 중요한 건 <span class="hl">함께하는 즐거움</span>입니다. 아군 오폭도 웃으며 넘길 수 있는 분이라면 언제든 환영합니다.</p>
+  </div>
+</section>
+
+<section id="activity">
+  <div class="wrap">
+    <div class="tag rv">02 · OPERATIONS</div>
+    <h2 class="rv d1">주요 방역 활동</h2>
+    <div class="grid">
+      <div class="card rv d1"><div class="ic">🐛</div><h3>정기 방역 작전</h3><p>디스코드 음성채널에 모여 함께 출격합니다. 시간 맞는 분들끼리 편하게 파티를 꾸립니다.</p></div>
+      <div class="card rv d2"><div class="ic">🎖️</div><h3>고난도 도전</h3><p>숙련된 대원들과 함께 높은 난이도에 도전하고, 공략과 장비 세팅을 나눕니다.</p></div>
+      <div class="card rv d2"><div class="ic">🪖</div><h3>신병 지원</h3><p>처음 오신 분도 괜찮습니다. 스트라타젬부터 차근차근 알려드립니다.</p></div>
+      <div class="card rv d3"><div class="ic">🌍</div><h3>은하 전쟁 참여</h3><p>주요 명령(Major Order)에 맞춰 지부 단위로 행성 해방 작전에 참여합니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="rules">
+  <div class="wrap">
+    <div class="tag rv">03 · RULES</div>
+    <h2 class="rv d1">지부 규칙</h2>
+    <ul class="rules">
+      <li class="rv d1"><div>만 19세 이상만 가입할 수 있습니다.<small>성인 전용 클랜입니다.</small></div></li>
+      <li class="rv d1"><div>서로 존중해 주세요.<small>욕설·비하·분란 조장은 바로 제재됩니다.</small></div></li>
+      <li class="rv d2"><div>핵·매크로 등 불법 프로그램은 금지입니다.</div></li>
+      <li class="rv d2"><div>홍보·스팸은 금지입니다.</div></li>
+      <li class="rv d3"><div>운영진 안내를 따라 주세요.<small>민주주의는 질서에서 시작됩니다.</small></div></li>
+    </ul>
+  </div>
+</section>
+
+<section id="join">
+  <div class="wrap">
+    <div class="tag rv">04 · ENLIST</div>
+    <h2 class="rv d1">방역 현장에서<br>당신을 기다립니다.</h2>
+    <p class="lead rv d2">준비되셨다면, 지금 바로 지부에 합류하세요.</p>
+    <button class="btn rv d3" id="joinBtn">디스코드 합류하기</button>
+    <div class="motto">SPREAD DEMOCRACY TO THE GALAXY</div>
+  </div>
+</section>
+
+<footer>
+  꾸준히 활동하지 않는 유령회원은 정리될 수 있습니다. · 본 클랜은 모집 서버가 아닙니다.<br>
+  © CESCO 민주주의 지부 · 본 사이트는 팬 클랜 홍보용이며 Arrowhead Game Studios · Sony와 관련이 없습니다.
+</footer>
+
+<div class="modal" id="modal">
+  <div class="box">
+    <h3>합류 전 확인해 주세요</h3>
+    <ul>
+      <li>만 19세 이상 성인만 가입할 수 있습니다.</li>
+      <li>가입 신청 후 운영진 승인이 있어야 활동할 수 있습니다.</li>
+      <li>다른 클랜 염탐·홍보 목적의 가입은 받지 않습니다.</li>
+      <li>본 클랜은 여러 클랜을 모아두는 모집 서버가 아닙니다.</li>
+    </ul>
+    <div class="row">
+      <button class="no" id="cancel">취소</button>
+      <button class="ok" id="go">확인했습니다</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ▼ 디스코드 초대 링크를 여기에 넣으면 됩니다
+const DISCORD_URL = "https://discord.gg/YOUR-INVITE";
+
+// 별 배경
+const c=document.getElementById('stars'),x=c.getContext('2d');let S=[];
+function rs(){c.width=innerWidth;c.height=innerHeight;S=Array.from({length:Math.min(260,innerWidth/4)},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*1.4+.2,s:Math.random()*.25+.05,t:Math.random()*6}))}
+function dr(){x.clearRect(0,0,c.width,c.height);for(const p of S){p.y+=p.s;p.t+=.02;if(p.y>c.height){p.y=0;p.x=Math.random()*c.width}
+x.globalAlpha=.5+Math.sin(p.t)*.4;x.fillStyle=p.r>1.3?'#ffe27a':'#fff';x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()}requestAnimationFrame(dr)}
+addEventListener('resize',rs);rs();dr();
+
+// 스크롤 등장
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+// 메뉴 현재 위치 표시
+const links=[...document.querySelectorAll('#menu a')];
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}}),{threshold:.5});
+document.querySelectorAll('section').forEach(s=>so.observe(s));
+
+// 합류 안내창
+const m=document.getElementById('modal');
+document.getElementById('joinBtn').onclick=()=>m.classList.add('open');
+document.getElementById('cancel').onclick=()=>m.classList.remove('open');
+m.onclick=e=>{if(e.target===m)m.classList.remove('open')};
+document.getElementById('go').onclick=()=>{m.classList.remove('open');window.open(DISCORD_URL,'_blank')};
+</script>
+</body>
+</html>
