@@ -192,7 +192,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;color:#5d6888;font-s
     </div>
   </div>
   <footer>
-    <p class="notice">이 서버는 함께 헬다이버즈2를 플레이하기 위한 공간이에요. 그래서 가입만 하고 활동하지 않는 유령회원(닉네임 변경 신청이 없으면 영구 추방), 수습 기간 일주일 동안 활동 기록이 없는 분, 헬다이버즈2를 완전히 접으신 분, 다른 서버나 지인끼리만 주로 플레이해서 저희 서버에 잘 오지 않는 분, 방제팀에 3달 이상 접속하지 않은 분은 서버에서 정리될 수 있어요. 모두가 오래 즐겁게 함께할 수 있도록 양해 부탁드려요.</p>
+    
     © CESCO 민주주의 지부 · 본 사이트는 팬 클랜 홍보용이며 Arrowhead Game Studios · Sony와 관련이 없습니다. 클랜 이름의 '세스코'는 해충 방제라는 게임 콘셉트를 살리기 위해 빌려 쓴 이름일 뿐, 실제 기업 세스코(CESCO)와는 직접적인 관련이 없습니다.
   </footer>
 </section>
@@ -203,10 +203,14 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;color:#5d6888;font-s
 @media(max-width:600px){.fab{right:16px;bottom:16px;padding:13px 22px;font-size:15px}}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
 .modal.open{display:flex}
-.box{background:var(--bg2);border:1px solid var(--line);max-width:460px;width:100%;padding:32px 28px;border-radius:20px}
+.box{background:var(--bg2);border:1px solid var(--line);max-width:500px;width:100%;padding:32px 28px;border-radius:20px}
 .box h3{font-size:22px;font-weight:800;margin-bottom:14px}
 .box ul{padding-left:20px;color:#c9cfe0;font-size:15px}
 .box li{margin:7px 0}
+.box h4{font-size:16px;font-weight:800;color:var(--gold);margin:20px 0 4px}
+.box .mnote{font-size:14px;color:var(--muted)}
+.box ul.small{font-size:14px;color:var(--muted)}
+.box{max-height:90vh;overflow-y:auto}
 .box .row{display:flex;gap:10px;margin-top:24px}
 .box .row .btn{flex:1}
 </style>
@@ -216,11 +220,19 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;color:#5d6888;font-s
   <div class="box">
     <h3>합류 전 확인해 주세요</h3>
     <ul>
-      <li>만 19세 이상 성인만 가입할 수 있습니다.</li>
-      <li>가입신청서 작성 후 운영진 승인을 받아야 입장할 수 있습니다.</li>
-      <li>입장 후 3일 이내 닉네임 변경 신청을 하지 않으면 유령회원으로 정리됩니다.</li>
-      <li>다른 클랜 염탐·홍보 목적의 가입은 받지 않습니다.</li>
-      <li>본 클랜은 여러 클랜을 모아두는 모집 서버가 아닙니다.</li>
+      <li>만 19세 이상 성인만 가입할 수 있어요.</li>
+      <li>가입신청서 작성 후 운영진 승인을 받아야 입장할 수 있어요.</li>
+      <li>다른 클랜 염탐·홍보 목적의 가입은 받지 않아요.</li>
+      <li>저희 클랜은 여러 클랜을 모아두는 모집 서버가 아니에요.</li>
+    </ul>
+    <h4>이런 분은 정리될 수 있어요</h4>
+    <p class="mnote">이 서버는 함께 헬다이버즈2를 플레이하기 위한 공간이에요.</p>
+    <ul class="small">
+      <li>가입만 하고 활동하지 않는 유령회원 (닉네임 변경 신청이 없으면 영구 추방)</li>
+      <li>수습 기간 일주일 동안 활동 기록이 없는 분</li>
+      <li>헬다이버즈2를 완전히 접으신 분</li>
+      <li>다른 서버나 지인끼리만 주로 플레이해서 저희 서버에 잘 오지 않는 분</li>
+      <li>방제팀에 3달 이상 접속하지 않은 분</li>
     </ul>
     <div class="row">
       <button class="btn sub" id="cancel">취소</button>
