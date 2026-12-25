@@ -229,18 +229,23 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;color:#5d6888;font-s
 .bgm .on{display:none}.bgm.playing .on{display:block}.bgm.playing .off{display:none}
 #yt{position:fixed;width:1px;height:1px;left:-10px;bottom:0;opacity:0;pointer-events:none}
 @media(max-width:600px){.bgm{left:16px;bottom:16px;padding:10px 13px}.bgm span{display:none}}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
-.modal.open{display:flex}
-.box{background:var(--bg2);border:1px solid var(--line);max-width:500px;width:100%;padding:32px 28px;border-radius:20px}
-.box h3{font-size:22px;font-weight:800;margin-bottom:14px}
-.box ul{padding-left:20px;color:#c9cfe0;font-size:15px}
-.box li{margin:7px 0}
-.box h4{font-size:16px;font-weight:800;color:var(--gold);margin:20px 0 4px}
-.box .mnote{font-size:14px;color:var(--muted)}
-.box ul.small{font-size:14px;color:var(--muted)}
-.box{max-height:90vh;overflow-y:auto}
-.box .row{display:flex;gap:10px;margin-top:24px}
-.box .row .btn{flex:1}
+.modal{position:fixed;inset:0;background:rgba(5,8,20,.55);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;z-index:100;padding:20px;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s}
+.modal.open{opacity:1;visibility:visible}
+.box{background:linear-gradient(180deg,#141d3d,#0e1530);border:1px solid rgba(255,200,61,.18);max-width:480px;width:100%;max-height:90vh;overflow-y:auto;padding:34px 30px 28px;border-radius:26px;box-shadow:0 30px 80px rgba(0,0,0,.5);text-align:center;transform:translateY(24px) scale(.97);transition:transform .35s cubic-bezier(.2,.9,.3,1.2)}
+.modal.open .box{transform:none}
+.box .hi{font-size:38px;line-height:1;margin-bottom:10px}
+.box h3{font-size:24px;font-weight:800;margin-bottom:6px}
+.box .intro{color:var(--muted);font-size:15px;margin-bottom:18px}
+.box ul{list-style:none;text-align:left;font-size:15px;color:#d6dbea}
+.box ul.soft li{position:relative;padding:9px 0 9px 26px}
+.box ul.soft li::before{content:"";position:absolute;left:6px;top:17px;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.box .ask{margin-top:16px;background:rgba(255,255,255,.04);border-radius:16px;padding:16px 18px;text-align:left}
+.box .ask h4{font-size:15px;font-weight:800;color:var(--gold);margin-bottom:4px}
+.box .ask p{font-size:13.5px;color:var(--muted);margin-bottom:6px}
+.box .ask li{font-size:13.5px;color:var(--muted);padding:3px 0 3px 14px;position:relative}
+.box .ask li::before{content:"·";position:absolute;left:2px}
+.box .row{display:flex;gap:10px;margin-top:22px}
+.box .row .btn{flex:1;border-radius:99px}
 </style>
 <button class="bgm" id="bgm" aria-label="배경음악 켜기/끄기">
   <svg class="off" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m23 9-6 6M17 9l6 6"/></svg>
@@ -253,25 +258,29 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;color:#5d6888;font-s
 
 <div class="modal" id="modal">
   <div class="box">
-    <h3>합류 전 확인해 주세요</h3>
-    <ul>
-      <li>만 19세 이상 성인만 가입할 수 있어요.</li>
-      <li>가입신청서 작성 후 운영진 승인을 받아야 입장할 수 있어요.</li>
-      <li>다른 클랜 염탐·홍보 목적의 가입은 받지 않아요.</li>
-      <li>저희 클랜은 여러 클랜을 모아두는 모집 서버가 아니에요.</li>
+    <div class="hi">👋</div>
+    <h3>반가워요, 헬다이버님!</h3>
+    <p class="intro">합류하시기 전에 몇 가지만 가볍게 확인해 주세요.</p>
+    <ul class="soft">
+      <li>저희는 만 19세 이상 성인분들과 함께하고 있어요.</li>
+      <li>가입신청서를 남겨주시면 운영진이 확인하고 반갑게 맞이해 드릴게요.</li>
+      <li>다른 클랜 홍보나 염탐이 목적이라면 정중히 사양할게요.</li>
+      <li>여러 클랜이 모인 모집 서버가 아니라, 한 클랜이 함께 노는 아늑한 공간이에요.</li>
     </ul>
-    <h4>이런 분은 정리될 수 있어요</h4>
-    <p class="mnote">이 서버는 함께 헬다이버즈2를 플레이하기 위한 공간이에요.</p>
-    <ul class="small">
-      <li>가입만 하고 활동하지 않는 유령회원 (닉네임 변경 신청이 없으면 영구 추방)</li>
-      <li>수습 기간 일주일 동안 활동 기록이 없는 분</li>
-      <li>헬다이버즈2를 완전히 접으신 분</li>
-      <li>다른 서버나 지인끼리만 주로 플레이해서 저희 서버에 잘 오지 않는 분</li>
-      <li>방제팀에 3달 이상 접속하지 않은 분</li>
-    </ul>
+    <div class="ask">
+      <h4>오래 함께하기 위한 작은 부탁</h4>
+      <p>이 서버는 함께 헬다이버즈2를 즐기기 위한 공간이라, 아래에 해당하시면 아쉽지만 정리될 수 있어요.</p>
+      <ul>
+        <li>가입 후 활동이 없는 경우 (3일 안에 닉네임 변경 신청이 없으면 영구 추방)</li>
+        <li>수습 기간 일주일 동안 함께한 기록이 없는 경우</li>
+        <li>헬다이버즈2를 완전히 접으신 경우</li>
+        <li>다른 서버나 지인끼리만 주로 플레이해서 저희 서버에 잘 오지 않는 경우</li>
+        <li>방제팀에 3달 이상 오지 않으신 경우</li>
+      </ul>
+    </div>
     <div class="row">
-      <button class="btn sub" id="cancel">취소</button>
-      <button class="btn main" id="go">확인했습니다</button>
+      <button class="btn sub" id="cancel">다음에 할게요</button>
+      <button class="btn main" id="go">좋아요, 합류할게요!</button>
     </div>
   </div>
 </div>
