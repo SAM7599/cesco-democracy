@@ -413,6 +413,53 @@ h2{background:linear-gradient(180deg,#fff,#c9d2ea);-webkit-background-clip:text;
 .modal .box.se{transform:translateY(16px) scale(.98)}
 .modal.open .box.se{transform:none}
 </style>
+<style>
+/* ===== 모바일 전용 다듬기 ===== */
+@media(max-width:600px){
+  #top{padding:84px 0 50px}
+  h1{font-size:31px;letter-spacing:-1px;margin:16px 0 14px}
+  .lead{font-size:15.5px}
+  .ctas{flex-direction:column;align-items:stretch;gap:10px;margin-top:26px}
+  .ctas .btn{width:100%}
+  .pill{font-size:12px;padding:6px 12px}
+  .stats{margin-top:44px;border-radius:18px}
+  .stats div{padding:22px 6px 18px}
+  .stats b{font-size:21px}
+  .stats span{font-size:12px}
+  .stats div:nth-child(3)::before{display:none}
+  .stats div:nth-child(n+3){border-top:1px solid rgba(255,200,61,.18)}
+  .ticker div{font-size:13px;gap:28px;animation-duration:24s}
+  .ticker span::after{margin-left:28px}
+  section.blk{padding:70px 0}
+  h2{font-size:27px}
+  .desc{font-size:15.5px}
+  .feat{gap:12px;margin-top:30px}
+  .f{padding:24px 20px;border-radius:16px}
+  .f h3{font-size:19px}
+  .f.big h3{font-size:22px}
+  .f p{font-size:15px}
+  .steps{gap:12px;margin-top:30px}
+  .qa summary{font-size:16px;padding:18px 0}
+  .qa details{padding:0 18px}
+  .cta{padding:40px 22px;margin-top:60px;border-radius:20px}
+  .cta h2{font-size:23px}
+  .cta .btn.join{width:100%}
+  .bgm{top:10px;right:10px;padding:6px 10px 6px 6px;gap:8px}
+  .bgm button{width:30px;height:30px}
+  .bgm .ttl{max-width:96px;font-size:12px}
+  .bgm .ttl small{font-size:10px}
+  .bgm input{width:56px}
+  .fab.join{left:16px;right:16px;bottom:14px;justify-content:center}
+  .box.se{padding:0 18px 18px}
+  .se-bar{margin:0 -18px 16px;font-size:10px;letter-spacing:1.5px;padding-left:36px}
+  .se-bar .dot{left:14px}
+  .box.se h3{font-size:20px}
+  .box.se ul.soft li{font-size:13.5px;padding-left:50px}
+  .box.se .row{flex-direction:column-reverse}
+  .box.se .row .btn{width:100%}
+  footer .legal br{display:none}
+}
+</style>
 <div class="bgm" id="bgm">
   <button id="bgmBtn" aria-label="소리 켜기/끄기">
     <svg class="off" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m23 9-6 6M17 9l6 6"/></svg>
