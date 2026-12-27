@@ -460,6 +460,31 @@ h2{background:linear-gradient(180deg,#fff,#c9d2ea);-webkit-background-clip:text;
   footer .legal br{display:none}
 }
 </style>
+<style>
+/* ===== 넓은 화면 대응 ===== */
+@media(min-width:1400px){
+  .in{max-width:min(1600px,90vw)}
+  .hero{grid-template-columns:1.1fr .9fr;gap:80px}
+  h1{font-size:clamp(56px,3.6vw,76px)}
+  .lead{font-size:clamp(18px,1.1vw,21px);max-width:680px}
+  .hero-img img{width:min(560px,32vw)}
+  .stats b{font-size:clamp(32px,2.1vw,42px)}
+  .stats span{font-size:15px}
+  .stats div{padding:36px 10px 30px}
+  h2{font-size:clamp(46px,2.8vw,58px)}
+  .desc{font-size:19px;max-width:760px}
+  .feat{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .f.big{grid-column:1/-1}
+  .f h3{font-size:23px}
+  .f p{font-size:17px}
+  .st h3{font-size:22px}
+  .st p{font-size:16px}
+  .qa summary{font-size:20px}
+  .qa p{font-size:17px}
+  .ticker div{font-size:17px}
+}
+@media(min-width:2200px){html{font-size:18px}.btn{font-size:18px}}
+</style>
 <div class="bgm" id="bgm">
   <button id="bgmBtn" aria-label="소리 켜기/끄기">
     <svg class="off" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m23 9-6 6M17 9l6 6"/></svg>
