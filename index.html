@@ -266,6 +266,23 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;color:#5d6888;font-s
 .box .ask li::before{content:"·";position:absolute;left:2px}
 .box .row{display:flex;gap:10px;margin-top:16px}
 .box .row .btn{flex:1;border-radius:99px}
+
+/* 팝업 개선 */
+.box{position:relative;padding-top:30px}
+.box .x{position:absolute;top:14px;right:16px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.07);color:#f1e4d0;font-size:22px;line-height:1;cursor:pointer;transition:.2s}
+.box .x:hover{background:rgba(255,255,255,.15);transform:rotate(90deg)}
+.box .badge{width:76px;height:76px;margin:0 auto 12px;border-radius:50%;padding:3px;background:conic-gradient(#ffc83d,#ff9f1a,#ffe07a,#ffc83d);box-shadow:0 0 30px rgba(255,180,50,.45);animation:bob 3s ease-in-out infinite}
+.box .badge img{width:100%;height:100%;border-radius:50%;display:block}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.box ul.soft li{padding:7px 0 7px 30px}
+.box ul.soft li::before{content:"✓";width:20px;height:20px;left:0;top:8px;border-radius:50%;background:rgba(255,200,61,.18);color:var(--gold);font-size:12px;font-weight:900;display:grid;place-items:center}
+.box .row .btn.join{padding:14px 18px;font-size:15px}
+.box .row .btn.join::before{display:none}
+.modal.open .box ul.soft li{animation:fadeUp .45s both}
+.modal.open .box ul.soft li:nth-child(2){animation-delay:.06s}
+.modal.open .box ul.soft li:nth-child(3){animation-delay:.12s}
+.modal.open .box ul.soft li:nth-child(4){animation-delay:.18s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}}
 .box .btn.sub{background:rgba(255,190,90,.08);border-color:rgba(255,190,90,.25);color:#f1e4d0}
 </style>
 <style>
@@ -345,8 +362,9 @@ h2{background:linear-gradient(180deg,#fff,#c9d2ea);-webkit-background-clip:text;
 
 <div class="modal" id="modal">
   <div class="box">
-    <div class="hi">👋</div>
-    <h3>반가워요, 헬다이버님!</h3>
+    <button class="x" id="xClose" aria-label="닫기">×</button>
+    <div class="badge"><img src="logo.jpg" alt=""></div>
+    <h3>반가워요, <span class="hl">헬다이버님!</span></h3>
     <p class="intro">찾아와 주셔서 정말 고마워요. 합류하시기 전에 몇 가지만 가볍게 봐주세요.</p>
     <ul class="soft">
       <li>저희는 헬다이버즈2 전용 클랜으로, 만 19세 이상 성인분들이 모인, 최대 50명까지만 받는 소규모 클랜이에요.</li>
@@ -367,7 +385,7 @@ h2{background:linear-gradient(180deg,#fff,#c9d2ea);-webkit-background-clip:text;
     </div>
     <div class="row">
       <button class="btn sub" id="cancel">다음에 할게요</button>
-      <button class="btn main" id="go">좋아요, 합류할게요!</button>
+      <button class="btn main join" id="go"><span>좋아요, 합류할게요!</span><svg class="ja" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     </div>
   </div>
 </div>
@@ -387,6 +405,8 @@ const fo = new IntersectionObserver(es => {
   fab.classList.toggle('show', seen.size === 0);
 });
 document.querySelectorAll('.openJoin:not(#fab)').forEach(b => fo.observe(b));
+document.getElementById('xClose').onclick = () => m.classList.remove('open');
+document.addEventListener('keydown', e => { if (e.key === 'Escape') m.classList.remove('open'); });
 document.getElementById('cancel').onclick = () => m.classList.remove('open');
 m.onclick = e => { if (e.target === m) m.classList.remove('open'); };
 document.getElementById('go').onclick = () => { m.classList.remove('open'); window.open(DISCORD_URL, '_blank'); };
