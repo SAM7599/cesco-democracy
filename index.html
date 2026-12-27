@@ -22,6 +22,7 @@
 <meta name="twitter:description" content="헬다이버즈 2 전용 만 19세 이상 성인 직장인 클랜. 해충은 확실하게 박멸, 민주주의는 확실하게 전파! 초보든 고수든 환영, 최대 50명 소규모로 오래 함께할 분을 모집해요.">
 <meta name="twitter:image" content="https://sam7599.github.io/cesco-democracy/og-image.jpg">
 <link rel="icon" href="logo.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
 :root{--bg:#070b18;--bg2:#0e1530;--gold:#ffc83d;--gold2:#ffe08a;--ink:#f3f5fb;--muted:#9aa3bd;--line:rgba(255,255,255,.08)}
@@ -377,6 +378,41 @@ h2{background:linear-gradient(180deg,#fff,#c9d2ea);-webkit-background-clip:text;
 @keyframes ctaflow{50%{background-position:100% 50%}}
 .cta::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 0%,rgba(255,255,255,.45),transparent 40%);pointer-events:none}
 </style>
+<style>
+/* ===== 슈퍼지구 터미널 팝업 ===== */
+.modal{background:rgba(2,4,8,.72)}
+.box.se{background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px),linear-gradient(180deg,#11151c,#090b10);border:1px solid rgba(255,200,61,.55);border-radius:4px;clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px);box-shadow:0 0 0 1px rgba(0,0,0,.6),0 30px 90px rgba(0,0,0,.7),0 0 50px rgba(255,200,61,.12);padding:0 26px 22px;overflow:hidden auto}
+.se-bar{margin:0 -26px 20px;padding:10px 16px 10px 44px;font:700 12px/1 Oswald,sans-serif;letter-spacing:2.5px;color:#111;text-align:left;position:relative;background:linear-gradient(90deg,#ffc83d,#ffd85c);border-bottom:3px solid #111}
+.se-bar::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:6px;background:repeating-linear-gradient(135deg,#ffc83d 0 10px,#111 10px 20px);opacity:.9}
+.se-bar .dot{position:absolute;left:18px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:#1a8f3a;box-shadow:0 0 6px #22c55e;animation:blinkd 1.4s infinite}
+@keyframes blinkd{50%{opacity:.25}}
+.se-bar .se-id{float:right;opacity:.65}
+.box.se .cn{position:absolute;width:16px;height:16px;border:2px solid var(--gold);pointer-events:none}
+.box.se .cn.tl{display:none}
+.box.se .cn.tr{top:44px;right:10px;border-left:0;border-bottom:0}
+.box.se .cn.bl{bottom:10px;left:10px;border-right:0;border-top:0}
+.box.se .cn.br{display:none}
+.box.se .badge{border-radius:6px;padding:3px;background:linear-gradient(135deg,#ffc83d,#8a6a10);box-shadow:0 0 24px rgba(255,200,61,.35);margin-top:6px}
+.box.se .badge img{border-radius:4px}
+.box.se .x{top:6px;right:10px;width:28px;height:28px;font-size:18px;background:rgba(0,0,0,.25);color:#111;z-index:2}
+.box.se .x:hover{background:rgba(0,0,0,.45);color:#ffc83d}
+.box.se h3{font-size:23px;letter-spacing:-.3px}
+.se-tag{font:700 11px Oswald,Pretendard,sans-serif;letter-spacing:3px;color:var(--gold);margin:-2px 0 4px;opacity:.9}
+.box.se .intro{color:#9aa3bd}
+.box.se ul.soft{border-top:1px dashed rgba(255,200,61,.25);border-bottom:1px dashed rgba(255,200,61,.25);padding:6px 0;counter-reset:n}
+.box.se ul.soft li{color:#e6e9f2;padding:7px 0 7px 54px;counter-increment:n}
+.box.se ul.soft li::before{content:counter(n,decimal-leading-zero);left:0;top:7px;width:auto;height:auto;padding:1px 7px;border-radius:2px;background:rgba(255,200,61,.14);border:1px solid rgba(255,200,61,.5);color:var(--gold);font:700 12px Oswald,sans-serif;letter-spacing:1px;display:block}
+.box.se ul.soft li::after{content:"✓";position:absolute;left:36px;top:7px;color:#22c55e;font-weight:900;font-size:13px}
+.box.se .row .btn{border-radius:2px;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);font-weight:800;letter-spacing:.3px}
+.box.se .btn.sub{background:#1a1f29;border:0;color:#c9cfe0}
+.box.se .btn.sub:hover{background:#252b38}
+.box.se .row .btn.join{background:linear-gradient(180deg,#ffd45a,#ffb81c);color:#111;box-shadow:0 0 24px rgba(255,190,40,.35)}
+.se-foot{margin-top:14px;font:700 10px Oswald,sans-serif;letter-spacing:4px;color:rgba(255,200,61,.55)}
+.box.se details.ask{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:2px;margin-top:10px}
+.box.se details.ask summary,.box.se details.ask p,.box.se details.ask li{color:#8f98b3}
+.modal .box.se{transform:translateY(16px) scale(.98)}
+.modal.open .box.se{transform:none}
+</style>
 <div class="bgm" id="bgm">
   <button id="bgmBtn" aria-label="소리 켜기/끄기">
     <svg class="off" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m23 9-6 6M17 9l6 6"/></svg>
@@ -390,10 +426,13 @@ h2{background:linear-gradient(180deg,#fff,#c9d2ea);-webkit-background-clip:text;
 <button class="btn main fab openJoin join" id="fab"><svg class="ji" viewBox="0 0 24 24"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M21 15a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2zM3 15a2 2 0 0 0 2 2h1v-6H5a2 2 0 0 0-2 2z"/></svg><span>디스코드 합류하기</span><svg class="ja" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
 
 <div class="modal" id="modal">
-  <div class="box">
+  <div class="box se">
+    <div class="se-bar"><span class="dot"></span>SUPER EARTH · ENLISTMENT TERMINAL<span class="se-id">CESCO-DB</span></div>
+    <i class="cn tl"></i><i class="cn tr"></i><i class="cn bl"></i><i class="cn br"></i>
     <button class="x" id="xClose" aria-label="닫기">×</button>
     <div class="badge"><img src="logo.jpg" alt=""></div>
     <h3>반가워요, <span class="hl">헬다이버님!</span></h3>
+    <p class="se-tag">민주주의 지부 · 입대 절차</p>
     <p class="intro">합류 전에 딱 세 가지만 확인해 주세요.</p>
     <ul class="soft">
       <li>만 19세 이상 성인만 함께해요.</li>
@@ -404,6 +443,7 @@ h2{background:linear-gradient(180deg,#fff,#c9d2ea);-webkit-background-clip:text;
       <button class="btn sub" id="cancel">다음에 할게요</button>
       <button class="btn main join" id="go"><span>좋아요, 합류할게요!</span><svg class="ja" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     </div>
+    <p class="se-foot">FOR SUPER EARTH · FOR DEMOCRACY</p>
     <details class="ask">
       <summary>이런 분은 정리될 수 있어요</summary>
       <ul>
