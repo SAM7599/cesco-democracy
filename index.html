@@ -506,6 +506,11 @@ footer .lists{margin-bottom:6px}
 footer .copy{margin-top:4px}
 @media(max-width:600px){footer{margin-top:40px;padding-bottom:84px}}
 </style>
+<style>
+/* 떠 있는 합류 버튼 위치 고정 (버그 수정) */
+.btn.main.fab{position:fixed;right:24px;bottom:24px;left:auto;margin:0}
+@media(max-width:600px){.btn.main.fab{left:16px;right:16px;bottom:14px}}
+</style>
 <div class="bgm" id="bgm">
   <button id="bgmBtn" aria-label="소리 켜기/끄기">
     <svg class="off" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m23 9-6 6M17 9l6 6"/></svg>
