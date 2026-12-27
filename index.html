@@ -92,6 +92,7 @@ h1{font-size:clamp(34px,4.6vw,56px);line-height:1.12;font-weight:900;letter-spac
           <button class="btn main openJoin join"><svg class="ji" viewBox="0 0 24 24"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M21 15a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2zM3 15a2 2 0 0 0 2 2h1v-6H5a2 2 0 0 0-2 2z"/></svg><span>디스코드 합류하기</span><svg class="ja" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
           <a class="btn sub" href="#why">주요 강점 보기</a>
         </div>
+        <div class="hq-top"><span>본부 소재지</span><p>슈퍼 지구 제2섹터 동부 해안 (이퀄리티-온-시 관할)<br>한반도 방제 특구 · 민주주의대로 1124, 세스코 민주주의 지부 본부</p></div>
       </div>
       <div class="hero-img"><img src="logo.jpg" alt="CESCO 민주주의 지부 로고"></div>
     </div>
@@ -249,10 +250,9 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;color:#5d6888;font-s
     </div>
   </div>
   <footer>
-    <p class="hq"><span>본부 소재지</span>슈퍼 지구 제2섹터 동부 해안 (이퀄리티-온-시 관할) · 한반도 방제 특구 · 민주주의대로 1124, 세스코 민주주의 지부 본부</p>
     <p class="lists">우리 클랜 보러가기 · <a href="https://disboard.org/ko/server/1310002930010689608" target="_blank" rel="noopener">디스보드</a> · <a href="https://kr.dicoall.com/server/1310002930010689608" target="_blank" rel="noopener">디코올</a> · <a href="https://dicopick.com/ko/server/1310002930010689608" target="_blank" rel="noopener">디코픽</a> · <a href="https://dicolist.com/servers/1310002930010689608" target="_blank" rel="noopener">디코리스트</a></p>
     
-    <p class="legal">본 사이트는 팬 클랜 홍보용이며 Arrowhead Game Studios · Sony와 관련이 없습니다. 본부 소재지는 게임 세계관에 맞춰 지어낸 가상의 주소로 실제로 존재하지 않으며, 실제 장소나 주소와 같더라도 우연의 일치일 뿐입니다. '세스코'는 해충 방제 콘셉트를 위해 빌려 쓴 이름으로, 실제 기업 세스코(CESCO)와는 관련이 없습니다.</p>
+    <p class="legal">본 사이트는 팬 클랜 홍보용이며 Arrowhead Game Studios · Sony와 관련이 없습니다. 위의 본부 소재지는 게임 세계관에 맞춰 지어낸 가상의 주소로 실제로 존재하지 않으며, 실제 장소나 주소와 같더라도 우연의 일치일 뿐입니다. '세스코'는 해충 방제 콘셉트를 위해 빌려 쓴 이름으로, 실제 기업 세스코(CESCO)와는 관련이 없습니다.</p>
     <p class="copy">© CESCO 민주주의 지부</p>
   </footer>
 </section>
@@ -515,6 +515,13 @@ footer .copy{margin-top:4px}
 <style>
 footer .hq{max-width:720px;margin:0 auto 10px;padding:0 20px;font-size:12px;color:#8a93ad}
 footer .hq span{display:inline-block;margin-right:8px;padding:1px 8px;border:1px solid rgba(255,200,61,.4);border-radius:3px;color:var(--gold);font:700 10px Oswald,Pretendard,sans-serif;letter-spacing:1.5px;vertical-align:1px}
+</style>
+<style>
+.hq-top{display:flex;gap:12px;align-items:flex-start;margin-top:26px;padding:12px 16px;max-width:560px;border-left:3px solid var(--gold);background:linear-gradient(90deg,rgba(255,200,61,.10),transparent);border-radius:0 10px 10px 0}
+.hq-top span{flex:none;margin-top:2px;padding:2px 8px;border:1px solid rgba(255,200,61,.5);border-radius:3px;color:var(--gold);font:700 11px Oswald,Pretendard,sans-serif;letter-spacing:1.5px}
+.hq-top p{font-size:14px;color:#c9cfe0;line-height:1.6;text-align:left}
+@media(max-width:860px){.hq-top{margin:22px auto 0}}
+@media(max-width:600px){.hq-top{flex-direction:column;gap:6px}.hq-top p{font-size:13px}.hq-top br{display:none}}
 </style>
 <div class="bgm" id="bgm">
   <button id="bgmBtn" aria-label="소리 켜기/끄기">
