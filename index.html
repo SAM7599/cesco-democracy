@@ -296,6 +296,12 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;color:#5d6888;font-s
 .modal.open .box ul.soft li:nth-child(3){animation-delay:.12s}
 .modal.open .box ul.soft li:nth-child(4){animation-delay:.18s}
 @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}}
+.box details.ask{margin-top:14px;padding:10px 16px}
+.box details.ask summary{cursor:pointer;list-style:none;font-size:13px;font-weight:700;color:#cdb594;text-align:center}
+.box details.ask summary::-webkit-details-marker{display:none}
+.box details.ask summary::after{content:" ▾"}
+.box details.ask[open] summary::after{content:" ▴"}
+.box details.ask ul{margin-top:8px}
 .box .btn.sub{background:rgba(255,190,90,.08);border-color:rgba(255,190,90,.25);color:#f1e4d0}
 </style>
 <style>
@@ -381,28 +387,26 @@ h2{background:linear-gradient(180deg,#fff,#c9d2ea);-webkit-background-clip:text;
     <button class="x" id="xClose" aria-label="닫기">×</button>
     <div class="badge"><img src="logo.jpg" alt=""></div>
     <h3>반가워요, <span class="hl">헬다이버님!</span></h3>
-    <p class="intro">찾아와 주셔서 정말 고마워요. 합류하시기 전에 몇 가지만 가볍게 봐주세요.</p>
+    <p class="intro">합류 전에 딱 세 가지만 확인해 주세요.</p>
     <ul class="soft">
-      <li>저희는 헬다이버즈2 전용 클랜으로, 만 19세 이상 성인분들이 모인, 최대 50명까지만 받는 소규모 클랜이에요.</li>
-      <li>가입신청서를 남겨주시면 운영진이 확인하고 반갑게 맞이해 드릴게요.</li>
-      <li>다른 클랜 홍보나 염탐이 목적이라면 정중히 사양할게요.</li>
-      <li>여러 클랜이 모인 모집 서버가 아니라, 한 클랜에서 오랫동안 함께하실 분을 모시는 아늑한 공간이에요.</li>
+      <li>만 19세 이상 성인만 함께해요.</li>
+      <li>가입신청서 작성 후 운영진 승인으로 입장해요.</li>
+      <li>입장 후 3일 안에 닉네임 변경 신청은 필수예요.</li>
     </ul>
-    <div class="ask">
-      <h4>오래오래 함께하기 위한 작은 부탁</h4>
-      <p>이 서버는 함께 헬다이버즈2를 즐기기 위한 공간이라, 아래에 해당하시면 아쉽지만 정리될 수 있어요.</p>
-      <ul>
-        <li>가입 후 활동이 없는 경우 (3일 안에 닉네임 변경 신청이 없으면 영구 추방)</li>
-        <li>수습 기간 일주일 동안 함께한 기록이 없는 경우</li>
-        <li>헬다이버즈2를 완전히 접으신 경우</li>
-        <li>다른 서버나 지인끼리만 주로 플레이해서 저희 서버에 잘 오지 않는 경우</li>
-        <li>방제팀에 3달 이상 오지 않으신 경우</li>
-      </ul>
-    </div>
     <div class="row">
       <button class="btn sub" id="cancel">다음에 할게요</button>
       <button class="btn main join" id="go"><span>좋아요, 합류할게요!</span><svg class="ja" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     </div>
+    <details class="ask">
+      <summary>이런 분은 정리될 수 있어요</summary>
+      <ul>
+        <li>가입 후 활동이 없는 유령회원 (닉네임 변경 신청이 없으면 영구 추방)</li>
+        <li>수습 기간 일주일 동안 함께한 기록이 없는 경우</li>
+        <li>헬다이버즈2를 완전히 접으신 경우</li>
+        <li>다른 서버나 지인끼리만 주로 플레이하는 경우</li>
+        <li>방제팀에 3달 이상 오지 않으신 경우</li>
+      </ul>
+    </details>
   </div>
 </div>
 
