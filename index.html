@@ -192,9 +192,9 @@ h2{font-size:clamp(30px,4vw,46px);font-weight:900;letter-spacing:-1px;line-heigh
     <div class="eyebrow">가입 방법</div>
     <h2>3단계면 정식 클랜원</h2>
     <div class="steps">
-      <div class="st rv"><b>STEP 1</b><h3>가입신청서 작성</h3><p>신청서를 작성하시면 운영진이 확인 후 승인해 드려요.</p></div>
-      <div class="st rv"><b>STEP 2</b><h3>닉네임 변경 신청</h3><p>입장 후 규칙을 읽고 3일 이내에 닉네임 변경을 신청해 주세요.</p></div>
-      <div class="st rv"><b>STEP 3</b><h3>1주일 수습 기간</h3><p>1주일 안에 클랜원과 한 번 이상 함께 플레이하시면 정식 클랜원이에요.</p></div>
+      <div class="st rv"><b class="num">1</b><em>STEP 1</em><h3>가입신청서 작성</h3><p>신청서를 작성하시면 운영진이 확인 후 승인해 드려요.</p></div>
+      <div class="st rv"><b class="num">2</b><em>STEP 2</em><h3>닉네임 변경 신청</h3><p>입장 후 규칙을 읽고 3일 이내에 닉네임 변경을 신청해 주세요.</p></div>
+      <div class="st rv"><b class="num">3</b><em>STEP 3</em><h3>1주일 수습 기간</h3><p>1주일 안에 클랜원과 한 번 이상 함께 플레이하시면 정식 클랜원이에요.</p></div>
     </div>
   </div>
 </section>
@@ -484,6 +484,19 @@ h2{background:linear-gradient(180deg,#fff,#c9d2ea);-webkit-background-clip:text;
   .ticker div{font-size:17px}
 }
 @media(min-width:2200px){html{font-size:18px}.btn{font-size:18px}}
+</style>
+<style>
+/* ===== 가입 3단계 카드 ===== */
+.steps{position:relative;gap:22px;margin-top:56px}
+.steps::before{content:"";position:absolute;top:30px;left:16%;right:16%;height:2px;background:repeating-linear-gradient(90deg,rgba(255,200,61,.6) 0 10px,transparent 10px 18px);z-index:0}
+.st{position:relative;z-index:1;border-top:0;border:1px solid rgba(255,200,61,.22);border-radius:20px;padding:0 24px 28px;text-align:center;background:linear-gradient(180deg,rgba(20,28,58,.85),rgba(10,14,30,.85));box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.st .num{display:grid;place-items:center;width:60px;height:60px;margin:-30px auto 14px;border-radius:50%;font:900 26px Pretendard,sans-serif;color:#1a1000;background:linear-gradient(135deg,#ffe07a,#ffb81c);box-shadow:0 0 0 6px #070b18,0 0 26px rgba(255,190,40,.55)}
+.st em{display:block;font-style:normal;font:700 12px Oswald,Pretendard,sans-serif;letter-spacing:3px;color:var(--gold)}
+.st h3{font-size:20px;margin:6px 0 8px}
+.st p{color:#aab2c8;font-size:15px}
+.st:hover{border-color:rgba(255,200,61,.5);transform:translateY(-4px)}
+#how .steps{padding-top:30px}
+@media(max-width:760px){.steps::before{top:30px;bottom:30px;left:50%;right:auto;width:2px;height:auto;background:repeating-linear-gradient(180deg,rgba(255,200,61,.6) 0 10px,transparent 10px 18px)}.steps{gap:44px}}
 </style>
 <div class="bgm" id="bgm">
   <button id="bgmBtn" aria-label="소리 켜기/끄기">
