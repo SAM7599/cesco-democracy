@@ -328,7 +328,10 @@ h1 .hl{background:linear-gradient(90deg,#ffc83d,#fff1b8,#ffc83d);background-size
 /* 섹션 제목 */
 .eyebrow{display:inline-block;padding:6px 14px;border-radius:99px;background:rgba(255,200,61,.1);border:1px solid rgba(255,200,61,.3)}
 h2{background:linear-gradient(180deg,#fff,#c9d2ea);-webkit-background-clip:text;background-clip:text;color:transparent}
-.cta h2{background:none;-webkit-background-clip:initial;background-clip:initial;color:#111}
+.cta h2{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#1a1000;-webkit-text-fill-color:#1a1000}
+.cta>*{position:relative;z-index:1}
+.cta::before{z-index:0}
+.cta p{color:#3a2a00;opacity:1}
 
 /* 카드: 유리 + 마우스 따라오는 빛 */
 .f,.st,.qa details{backdrop-filter:blur(10px);background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.015))}
