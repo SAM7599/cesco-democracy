@@ -75,7 +75,7 @@ h1{font-size:clamp(34px,4.6vw,56px);line-height:1.12;font-weight:900;letter-spac
         <h1>해충은 확실하게 박멸.<br><span class="hl">민주주의는 확실하게 전파.</span></h1>
         <p class="lead">헬다이버즈 2를 함께하는 성인 한국인 클랜, 세스코 민주주의 지부입니다. 매너 있게 즐겁게 플레이하실 분이라면 초보든 고수든 누구나 환영해요.</p>
         <div class="ctas">
-          <button class="btn main openJoin">디스코드 합류하기 →</button>
+          <button class="btn main openJoin join"><svg class="ji" viewBox="0 0 24 24"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M21 15a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2zM3 15a2 2 0 0 0 2 2h1v-6H5a2 2 0 0 0-2 2z"/></svg><span>디스코드 합류하기</span><svg class="ja" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
           <a class="btn sub" href="#why">주요 강점 보기</a>
         </div>
       </div>
@@ -226,7 +226,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;color:#5d6888;font-s
     <div class="cta rv">
       <h2>방제 현장에서 헬다이버님을 기다립니다</h2>
       <p>지금 바로 세스코 민주주의 지부에 합류하세요.</p>
-      <button class="btn openJoin">디스코드 합류하기 →</button>
+      <button class="btn openJoin join"><svg class="ji" viewBox="0 0 24 24"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M21 15a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2zM3 15a2 2 0 0 0 2 2h1v-6H5a2 2 0 0 0-2 2z"/></svg><span>디스코드 합류하기</span><svg class="ja" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     </div>
   </div>
   <footer>
@@ -289,6 +289,19 @@ h1 .hl{background:linear-gradient(90deg,#ffc83d,#fff1b8,#ffc83d);background-size
 .btn.main::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:sweep 3.2s ease-in-out infinite}
 @keyframes sweep{0%,60%{left:-60%}100%{left:130%}}
 
+/* 합류 버튼 */
+.btn.join{gap:10px;padding:16px 28px;border-radius:99px;font-size:17px;font-weight:800;background:linear-gradient(135deg,#ffe07a,#ffc83d 45%,#ff9f1a);color:#1a1000;box-shadow:0 8px 28px rgba(255,170,30,.45),inset 0 1px 0 rgba(255,255,255,.6);isolation:isolate}
+.btn.join::before{content:"";position:absolute;inset:-6px;border-radius:inherit;border:2px solid rgba(255,200,61,.6);opacity:0;animation:ring 2.4s ease-out infinite;z-index:-1}
+@keyframes ring{0%{opacity:.8;transform:scale(.92)}100%{opacity:0;transform:scale(1.18)}}
+.btn.join:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 14px 40px rgba(255,170,30,.6),inset 0 1px 0 rgba(255,255,255,.6)}
+.btn.join:active{transform:translateY(0) scale(.98)}
+.btn.join svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn.join .ja{transition:transform .25s}
+.btn.join:hover .ja{transform:translateX(4px)}
+.cta .btn.join{background:#111;color:var(--gold);box-shadow:0 12px 34px rgba(0,0,0,.35)}
+.cta .btn.join::before{border-color:rgba(17,17,17,.5)}
+.cta .btn.join:hover{box-shadow:0 18px 44px rgba(0,0,0,.45)}
+.fab.join{padding:15px 24px}
 /* 흐르는 띠 */
 .ticker{overflow:hidden;border-block:1px solid rgba(255,200,61,.25);background:linear-gradient(90deg,rgba(255,200,61,.08),rgba(255,200,61,.02),rgba(255,200,61,.08));padding:14px 0;margin-top:10px}
 .ticker div{display:flex;width:max-content;gap:40px;animation:tick 32s linear infinite;font-weight:800;font-size:15px;letter-spacing:.5px;color:#f3e2b0;white-space:nowrap}
@@ -328,7 +341,7 @@ h2{background:linear-gradient(180deg,#fff,#c9d2ea);-webkit-background-clip:text;
 </div>
 <div id="yt"></div>
 
-<button class="btn main fab openJoin" id="fab">디스코드 합류하기 →</button>
+<button class="btn main fab openJoin join" id="fab"><svg class="ji" viewBox="0 0 24 24"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M21 15a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2zM3 15a2 2 0 0 0 2 2h1v-6H5a2 2 0 0 0-2 2z"/></svg><span>디스코드 합류하기</span><svg class="ja" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
 
 <div class="modal" id="modal">
   <div class="box">
