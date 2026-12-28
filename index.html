@@ -225,20 +225,35 @@ h2{font-size:clamp(30px,4vw,46px);font-weight:900;letter-spacing:-1px;line-heigh
 <style>
 #reviews{display:none}
 #reviews.has{display:block}
-.rvw{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:40px}
-.rvw .card{position:relative;padding:26px 24px 22px;border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.015));border:1px solid rgba(255,200,61,.2);backdrop-filter:blur(10px)}
-.rvw .card::before{content:"\201C";position:absolute;top:-6px;left:18px;font:900 64px Georgia,serif;color:rgba(255,200,61,.35);line-height:1}
-.rvw .stars{color:var(--gold);letter-spacing:2px;font-size:14px;margin-bottom:8px}
-.rvw .txt{color:#dfe3ee;font-size:15.5px;line-height:1.7;white-space:pre-line}
-.rvw .who{margin-top:14px;font-size:13px;color:var(--gold);font-weight:700}
-.rvw .who span{color:#8f98b3;font-weight:500;margin-left:6px}
+.ss{margin-top:40px;border:1px solid rgba(255,200,61,.55);background:repeating-linear-gradient(0deg,rgba(255,255,255,.02) 0 1px,transparent 1px 3px),linear-gradient(180deg,#11151c,#0a0c11);clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px);box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.ss-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 22px;background:linear-gradient(90deg,#ffc83d,#ffd85c);color:#111;font:700 13px/1 Oswald,Pretendard,sans-serif;letter-spacing:2px;position:relative}
+.ss-head::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:6px;background:repeating-linear-gradient(135deg,#ffc83d 0 10px,#111 10px 20px)}
+.ss-head small{font:700 11px Pretendard,sans-serif;letter-spacing:0;opacity:.75}
+.ss-note{padding:22px 22px 4px;font-size:13.5px;color:#9aa3bd;display:flex;gap:8px;align-items:flex-start}
+.ss-note b{color:#22c55e;flex:none}
+.ss-list{padding:8px 22px 22px}
+.ss-item{display:grid;grid-template-columns:48px 1fr;gap:16px;padding:20px 0;border-top:1px dashed rgba(255,200,61,.2)}
+.ss-item:first-child{border-top:0}
+.ss-av{width:48px;height:48px;display:grid;place-items:center;background:rgba(255,200,61,.12);border:1px solid rgba(255,200,61,.45);color:var(--gold);font:700 18px Oswald,sans-serif;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.ss-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.ss-name{font-weight:800;color:#f3f5fb}
+.ss-badge{font:700 10.5px Oswald,Pretendard,sans-serif;letter-spacing:1px;color:#22c55e;border:1px solid rgba(34,197,94,.5);padding:2px 7px;border-radius:2px}
+.ss-stars{color:var(--gold);letter-spacing:2px;font-size:14px}
+.ss-lines{margin-top:10px;display:grid;gap:8px}
+.ss-lines p{position:relative;padding-left:16px;color:#dfe3ee;font-size:16px;line-height:1.6}
+.ss-lines p::before{content:"▸";position:absolute;left:0;color:var(--gold)}
+.ss-disc{margin-top:10px;font-size:12.5px;color:#8f98b3}
+@media(max-width:600px){.ss-item{grid-template-columns:1fr}.ss-av{display:none}.ss-head{flex-direction:column;align-items:flex-start}}
 </style>
 <section id="reviews" class="blk">
   <div class="in">
     <div class="eyebrow">클랜원 후기</div>
     <h2>헬다이버님들의 방제 후기</h2>
-    <p class="desc">세스코 민주주의 지부 클랜원들이 직접 남긴 이야기예요.</p>
-    <div class="rvw" id="rvwList"></div>
+    <div class="ss rv">
+      <div class="ss-head"><span>SUPER CITIZEN REVIEWS</span><small>슈퍼 시민 후기 게시판</small></div>
+      <p class="ss-note"><b>✔</b><span>아래 후기는 가상으로 지어낸 글이 아니라, 세스코 민주주의 지부 클랜원이 직접 남긴 진짜 후기예요. 개인정보 보호를 위해 모두 익명으로 표시해요.</span></p>
+      <div class="ss-list" id="rvwList"></div>
+    </div>
   </div>
 </section>
 
@@ -751,14 +766,19 @@ new IntersectionObserver(es=>{const v=es[0].isIntersecting; if(v&&!run){run=true
 
 <script>
 {
-// ▼ 클랜원 후기 목록 — 디스코드에서 받은 후기를 여기에 추가해요
-// 형식: { name: '닉네임', text: '후기 내용', stars: 5, note: '가입 3개월차' }
+// ▼ 클랜원 후기 목록 — 디스코드에서 받은 실제 후기만 추가해요 (모두 익명 표시)
+// 형식: { lines: ['한 줄', '한 줄'], stars: 5(없으면 0), disc: '공개 문구(선택)' }
 const REVIEWS = [
+  { lines: ['0.1인분도 1인분 만들어주시는 고수 항시 대기중',
+            '헬다이버즈의 1부터 100까지 다 알려주는 세스코 민주주의 지부',
+            '세스코 민주주의에 들어오고 헬다이버즈2가 즐거워졌습니다.',
+            '즐거운 헬다이버즈2 되세요.'],
+    stars: 5, disc: '리뷰 이벤트에 참여하며 작성된 후기예요.' },
 ];
 const box = document.getElementById('rvwList');
 if (REVIEWS.length) {
   const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  box.innerHTML = REVIEWS.map(r => `<div class="card"><div class="stars">${'★'.repeat(Math.max(0,Math.min(5,r.stars||5)))}</div><p class="txt">${esc(r.text)}</p><p class="who">${esc(r.name)}${r.note?`<span>${esc(r.note)}</span>`:''}</p></div>`).join('');
+  box.innerHTML = REVIEWS.map((r,i) => `<div class="ss-item"><div class="ss-av">${String(i+1).padStart(2,'0')}</div><div><div class="ss-top"><span class="ss-name">익명의 클랜원</span><span class="ss-badge">✔ 인증된 클랜원</span>${r.stars?`<span class="ss-stars">${'★'.repeat(Math.min(5,r.stars))}</span>`:''}</div><div class="ss-lines">${r.lines.map(l=>`<p>${esc(l)}</p>`).join('')}</div>${r.disc?`<p class="ss-disc">${esc(r.disc)}</p>`:''}</div></div>`).join('');
   document.getElementById('reviews').classList.add('has');
 }
 }
