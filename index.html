@@ -587,6 +587,42 @@ footer .hq span{display:inline-block;margin-right:8px;padding:1px 8px;border:1px
 .cta .btn.join::after{display:none}
 .cta .btn.join:hover{background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.45));box-shadow:0 12px 34px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.5)}
 </style>
+<style>
+/* ===== 합류 팝업: 홀로그램 함교 스타일 ===== */
+.modal{background:radial-gradient(ellipse at center,rgba(10,40,80,.55),rgba(2,6,14,.85))}
+.box.se{clip-path:none;border-radius:22px;border:1px solid rgba(110,200,255,.45);background:
+  radial-gradient(500px 220px at 50% -40px,rgba(80,180,255,.28),transparent 70%),
+  linear-gradient(rgba(110,200,255,.06) 1px,transparent 1px) 0 0/100% 24px,
+  linear-gradient(90deg,rgba(110,200,255,.06) 1px,transparent 1px) 0 0/24px 100%,
+  linear-gradient(180deg,rgba(10,26,52,.92),rgba(5,12,26,.95));
+  box-shadow:0 0 0 1px rgba(0,0,0,.5),0 0 60px rgba(80,180,255,.25),0 30px 90px rgba(0,0,0,.6),inset 0 0 40px rgba(80,180,255,.08);backdrop-filter:blur(10px);padding:0 26px 22px}
+.box.se::before{content:"";position:absolute;left:0;right:0;top:-40%;height:40%;background:linear-gradient(180deg,transparent,rgba(120,210,255,.12),transparent);animation:scan 4.5s linear infinite;pointer-events:none}
+@keyframes scan{to{top:110%}}
+.se-bar{margin:0 -26px 18px;padding:14px 20px 12px 42px;background:none;border-bottom:1px solid rgba(110,200,255,.3);color:#9fdcff;font:700 12px/1 Pretendard,sans-serif;letter-spacing:1.5px;text-shadow:0 0 10px rgba(110,200,255,.7)}
+.se-bar::after{display:none}
+.se-bar .dot{left:20px;background:#5ad1ff;box-shadow:0 0 10px #5ad1ff}
+.box.se .cn{border-color:#6ec8ff;opacity:.8}
+.box.se .cn.tr{top:56px}
+.box.se .badge{border-radius:50%;padding:3px;background:conic-gradient(#6ec8ff,#1b5fae,#bfe9ff,#6ec8ff);box-shadow:0 0 26px rgba(110,200,255,.55)}
+.box.se .badge img{border-radius:50%}
+.box.se .x{top:9px;right:12px;background:rgba(110,200,255,.12);color:#bfe9ff}
+.box.se .x:hover{background:rgba(110,200,255,.28);color:#fff}
+.box.se h3 .hl{background:none;-webkit-text-fill-color:#ffc83d;color:#ffc83d;text-shadow:0 0 14px rgba(255,200,61,.45)}
+.se-tag{color:#9fdcff;letter-spacing:3px;text-shadow:0 0 8px rgba(110,200,255,.6)}
+.box.se .intro{color:#a9c4dd}
+.box.se ul.soft{border-color:rgba(110,200,255,.25)}
+.box.se ul.soft li{color:#e8f4ff}
+.box.se ul.soft li::before{background:rgba(110,200,255,.12);border-color:rgba(110,200,255,.55);color:#9fdcff;border-radius:6px}
+.box.se ul.soft li::after{color:#5ad1ff}
+.box.se .row .btn{clip-path:none;border-radius:99px}
+.box.se .btn.sub{background:rgba(110,200,255,.1);border:1px solid rgba(110,200,255,.35);color:#cfeaff}
+.box.se .btn.sub:hover{background:rgba(110,200,255,.2)}
+.box.se .row .btn.join{background:linear-gradient(180deg,#ffd45a,#ffb81c);box-shadow:0 0 26px rgba(255,190,40,.4)}
+.se-foot{color:rgba(159,220,255,.55)}
+.box.se details.ask{background:rgba(110,200,255,.05);border-color:rgba(110,200,255,.18);border-radius:12px}
+.box.se details.ask summary,.box.se details.ask p,.box.se details.ask li{color:#8fb0cc}
+@media(max-width:600px){.box.se{padding:0 18px 18px}.se-bar{margin:0 -18px 14px;font-size:11px;padding-left:36px}.se-bar .dot{left:16px}}
+</style>
 <div class="bgm" id="bgm">
   <button id="bgmBtn" aria-label="소리 켜기/끄기">
     <svg class="off" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m23 9-6 6M17 9l6 6"/></svg>
@@ -601,7 +637,7 @@ footer .hq span{display:inline-block;margin-right:8px;padding:1px 8px;border:1px
 
 <div class="modal" id="modal">
   <div class="box se">
-    <div class="se-bar"><span class="dot"></span>SUPER EARTH · ENLISTMENT TERMINAL</div>
+    <div class="se-bar"><span class="dot"></span>슈퍼 디스트로이어 · 입대 통신 수신 중</div>
     <i class="cn tl"></i><i class="cn tr"></i><i class="cn bl"></i><i class="cn br"></i>
     <button class="x" id="xClose" aria-label="닫기">×</button>
     <div class="badge"><img src="logo.jpg" alt=""></div>
