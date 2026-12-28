@@ -244,9 +244,12 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;color:#5d6888;font-s
     <h2>함께 지키는 약속</h2>
     <div class="rules"><span>만 19세 이상</span><span>서로 존중</span><span>핵·매크로 금지</span><span>홍보·스팸 금지</span><span>운영진 안내 따르기</span></div>
     <div class="cta rv">
-      <h2>방제 현장에서 헬다이버님을 기다립니다</h2>
-      <p>지금 바로 세스코 민주주의 지부에 합류하세요.</p>
-      <button class="btn openJoin join"><svg class="ji" viewBox="0 0 24 24"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M21 15a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2zM3 15a2 2 0 0 0 2 2h1v-6H5a2 2 0 0 0-2 2z"/></svg><span>디스코드 합류하기</span><svg class="ja" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <canvas id="flag" aria-hidden="true"></canvas>
+      <div class="cta-in">
+        <h2>방제 현장에서 헬다이버님을 기다립니다</h2>
+        <p>지금 바로 세스코 민주주의 지부에 합류하세요.</p>
+        <button class="btn openJoin join"><svg class="ji" viewBox="0 0 24 24"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M21 15a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2zM3 15a2 2 0 0 0 2 2h1v-6H5a2 2 0 0 0-2 2z"/></svg><span>디스코드 합류하기</span><svg class="ja" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
     </div>
   </div>
   <footer>
@@ -523,6 +526,16 @@ footer .hq span{display:inline-block;margin-right:8px;padding:1px 8px;border:1px
 @media(max-width:860px){.hq-top{margin:22px auto 0}}
 @media(max-width:600px){.hq-top{flex-direction:column;gap:6px}.hq-top p{font-size:13px}.hq-top br{display:none}}
 </style>
+<style>
+/* ===== 태극기 배너 ===== */
+.cta{background:#f4f1ea;animation:none;min-height:360px;display:grid;place-items:center;padding:50px 24px;box-shadow:0 30px 80px rgba(0,0,0,.45),0 0 0 1px rgba(255,200,61,.5)}
+.cta::before{display:none}
+#flag{position:absolute;inset:0;width:100%;height:100%;z-index:0;display:block}
+.cta-in{position:relative;z-index:1;padding:28px 38px 32px;border-radius:22px;background:rgba(255,255,255,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 10px 40px rgba(0,0,0,.18)}
+.cta-in h2{color:#14100a!important;-webkit-text-fill-color:#14100a!important;margin:0 0 8px}
+.cta-in p{color:#2c2418}
+@media(max-width:600px){.cta{min-height:300px;padding:30px 14px}.cta-in{padding:22px 18px 24px}}
+</style>
 <div class="bgm" id="bgm">
   <button id="bgmBtn" aria-label="소리 켜기/끄기">
     <svg class="off" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m23 9-6 6M17 9l6 6"/></svg>
@@ -636,6 +649,67 @@ const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelectorAll('.rv').forEach(el=>ro.observe(el));
 // 카드 빛 따라오기
 document.querySelectorAll('.f').forEach(f=>f.addEventListener('pointermove',e=>{const r=f.getBoundingClientRect();f.style.setProperty('--mx',(e.clientX-r.left)+'px');f.style.setProperty('--my',(e.clientY-r.top)+'px')}));
+}
+</script>
+
+<script>
+{
+// 펄럭이는 태극기 (직접 그림)
+const cv=document.getElementById('flag'), ctx=cv.getContext('2d');
+const off=document.createElement('canvas'), o=off.getContext('2d');
+let W=0,H=0,dpr=1,run=false,t=0;
+function drawFlag(){
+  off.width=W; off.height=H;
+  o.fillStyle='#fff'; o.fillRect(0,0,W,H);
+  const fh=H*0.92, fw=fh*1.5, cx=W/2, cy=H/2, D=fh/2, R=D/2;
+  const RED='#cd2e3a', BLUE='#0047a0', BLK='#000';
+  const th=Math.atan2(2,3);
+  // 태극
+  o.save(); o.translate(cx,cy); o.rotate(th);
+  o.fillStyle=BLUE; o.beginPath(); o.arc(0,0,R,0,Math.PI*2); o.fill();
+  o.fillStyle=RED; o.beginPath(); o.arc(0,0,R,Math.PI,0); o.fill();
+  o.beginPath(); o.arc(-R/2,0,R/2,0,Math.PI*2); o.fill();
+  o.fillStyle=BLUE; o.beginPath(); o.arc(R/2,0,R/2,0,Math.PI*2); o.fill();
+  o.restore();
+  // 괘: 막대 길이 D/2, 두께 D/12, 간격 D/24, 원 테두리에서 D/4 떨어짐
+  const bl=D/2, bw=D/12, gap=D/24, start=R+D/4;
+  const tri=(ang,dir,pat)=>{ // pat: 안쪽부터 바깥쪽, true=끊김
+    o.save(); o.translate(cx,cy); o.rotate(ang); o.fillStyle=BLK;
+    pat.forEach((broken,i)=>{
+      const x=dir*(start+i*(bw+gap)) - (dir<0?bw:0);
+      if(!broken) o.fillRect(x,-bl/2,bw,bl);
+      else { const h=(bl-gap)/2; o.fillRect(x,-bl/2,bw,h); o.fillRect(x,gap/2,bw,h); }
+    });
+    o.restore();
+  };
+  tri(th,-1,[false,false,false]);      // 건 (왼쪽 위)
+  tri(th, 1,[true,true,true]);         // 곤 (오른쪽 아래)
+  tri(-th, 1,[true,false,true]);       // 감 (오른쪽 위)
+  tri(-th,-1,[false,true,false]);      // 리 (왼쪽 아래)
+}
+function resize(){
+  const r=cv.getBoundingClientRect(); dpr=Math.min(devicePixelRatio||1,2);
+  W=Math.round(r.width*dpr); H=Math.round(r.height*dpr);
+  if(!W||!H) return; cv.width=W; cv.height=H; drawFlag();
+}
+function frame(){
+  if(!run) return;
+  t+=0.016;
+  ctx.fillStyle='#e9e4da'; ctx.fillRect(0,0,W,H);
+  const step=Math.max(2,Math.round(3*dpr)), amp=H*0.045, k=(Math.PI*2)/(W*0.55);
+  for(let x=0;x<W;x+=step){
+    const ph=x*k - t*2.2;
+    const env=0.35+0.65*(x/W);            // 깃대 쪽(왼쪽)은 덜 흔들림
+    const dy=Math.sin(ph)*amp*env;
+    const sh=Math.cos(ph)*env;            // 주름 명암
+    ctx.drawImage(off,x,0,step,H,x,dy,step+1,H);
+    ctx.fillStyle=sh>0?`rgba(255,255,255,${sh*0.16})`:`rgba(0,0,0,${-sh*0.22})`;
+    ctx.fillRect(x,dy,step+1,H);
+  }
+  requestAnimationFrame(frame);
+}
+addEventListener('resize',resize); resize();
+new IntersectionObserver(es=>{const v=es[0].isIntersecting; if(v&&!run){run=true;resize();requestAnimationFrame(frame)} else if(!v) run=false},{rootMargin:'200px'}).observe(cv);
 }
 </script>
 </body>
