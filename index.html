@@ -668,7 +668,9 @@ const fo = new IntersectionObserver(es => {
   fab.classList.toggle('show', seen.size === 0);
 });
 document.querySelectorAll('.openJoin:not(#fab)').forEach(b => fo.observe(b));
-if (location.hash === '#join') setTimeout(() => m.classList.add('open'), 300);
+const clearHash = () => { if (location.hash) history.replaceState(null, '', location.pathname + location.search); };
+if (location.hash === '#join') { clearHash(); setTimeout(() => m.classList.add('open'), 300); }
+new MutationObserver(() => { if (!m.classList.contains('open')) clearHash(); }).observe(m, { attributes: true, attributeFilter: ['class'] });
 document.getElementById('xClose').onclick = () => m.classList.remove('open');
 document.addEventListener('keydown', e => { if (e.key === 'Escape') m.classList.remove('open'); });
 document.getElementById('cancel').onclick = () => m.classList.remove('open');
