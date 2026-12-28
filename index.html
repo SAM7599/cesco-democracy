@@ -223,6 +223,26 @@ h2{font-size:clamp(30px,4vw,46px);font-weight:900;letter-spacing:-1px;line-heigh
 </section>
 
 <style>
+#reviews{display:none}
+#reviews.has{display:block}
+.rvw{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:40px}
+.rvw .card{position:relative;padding:26px 24px 22px;border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.015));border:1px solid rgba(255,200,61,.2);backdrop-filter:blur(10px)}
+.rvw .card::before{content:"\201C";position:absolute;top:-6px;left:18px;font:900 64px Georgia,serif;color:rgba(255,200,61,.35);line-height:1}
+.rvw .stars{color:var(--gold);letter-spacing:2px;font-size:14px;margin-bottom:8px}
+.rvw .txt{color:#dfe3ee;font-size:15.5px;line-height:1.7;white-space:pre-line}
+.rvw .who{margin-top:14px;font-size:13px;color:var(--gold);font-weight:700}
+.rvw .who span{color:#8f98b3;font-weight:500;margin-left:6px}
+</style>
+<section id="reviews" class="blk">
+  <div class="in">
+    <div class="eyebrow">클랜원 후기</div>
+    <h2>헬다이버님들의 방제 후기</h2>
+    <p class="desc">세스코 민주주의 지부 클랜원들이 직접 남긴 이야기예요.</p>
+    <div class="rvw" id="rvwList"></div>
+  </div>
+</section>
+
+<style>
 #faq .rules{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
 #faq .rules span{padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-size:15px}
 .cta{margin-top:90px;border-radius:26px;padding:60px 40px;text-align:center;background:linear-gradient(120deg,#ffc83d,#ffb000);color:#111;position:relative;overflow:hidden}
@@ -726,6 +746,21 @@ function frame(){
 }
 addEventListener('resize',resize); resize();
 new IntersectionObserver(es=>{const v=es[0].isIntersecting; if(v&&!run){run=true;resize();requestAnimationFrame(frame)} else if(!v) run=false},{rootMargin:'200px'}).observe(cv);
+}
+</script>
+
+<script>
+{
+// ▼ 클랜원 후기 목록 — 디스코드에서 받은 후기를 여기에 추가해요
+// 형식: { name: '닉네임', text: '후기 내용', stars: 5, note: '가입 3개월차' }
+const REVIEWS = [
+];
+const box = document.getElementById('rvwList');
+if (REVIEWS.length) {
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  box.innerHTML = REVIEWS.map(r => `<div class="card"><div class="stars">${'★'.repeat(Math.max(0,Math.min(5,r.stars||5)))}</div><p class="txt">${esc(r.text)}</p><p class="who">${esc(r.name)}${r.note?`<span>${esc(r.note)}</span>`:''}</p></div>`).join('');
+  document.getElementById('reviews').classList.add('has');
+}
 }
 </script>
 </body>
