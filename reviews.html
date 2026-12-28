@@ -52,6 +52,7 @@ h1{font-size:clamp(32px,4.5vw,48px);font-weight:900;letter-spacing:-1px;margin:1
 .ss-disc{margin-top:10px;font-size:12.5px;color:#8f98b3}
 @media(max-width:600px){.ss-item{grid-template-columns:1fr}.ss-av{display:none}.ss-head{flex-direction:column;align-items:flex-start}}
 
+.ss-date{margin-left:auto;font:600 12.5px Oswald,Pretendard,sans-serif;letter-spacing:1px;color:#8f98b3}
 .foot{text-align:center;padding:50px 0 40px;font-size:12px;color:#5d6888}
 .actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:34px}
 </style>
@@ -80,16 +81,16 @@ h1{font-size:clamp(32px,4.5vw,48px);font-weight:900;letter-spacing:-1px;margin:1
 <script>
 {
 // ▼ 클랜원 후기 목록 — 디스코드에서 받은 실제 후기만 추가해요 (모두 익명 표시)
-// 형식: { lines: ['한 줄', '한 줄'], stars: 5(없으면 0), disc: '공개 문구(선택)' }
+// 형식: { lines: ['한 줄', '한 줄'], stars: 5(없으면 0), date: '2026.12.28', disc: '공개 문구(선택)' }
 const REVIEWS = [
   { lines: ['0.1인분도 1인분 만들어주시는 고수 항시 대기중',
             '헬다이버즈의 1부터 100까지 다 알려주는 세스코 민주주의 지부',
             '세스코 민주주의에 들어오고 헬다이버즈2가 즐거워졌습니다.',
             '즐거운 헬다이버즈2 되세요.'],
-    stars: 5 },
+    stars: 5, date: '2026.12.28' },
 ];
 const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-document.getElementById('rvwList').innerHTML = REVIEWS.length ? REVIEWS.map((r,i) => `<div class="ss-item"><div class="ss-av">${String(i+1).padStart(2,'0')}</div><div><div class="ss-top"><span class="ss-name">익명의 클랜원</span><span class="ss-badge">✔ 인증된 클랜원</span>${r.stars?`<span class="ss-stars">${'★'.repeat(Math.min(5,r.stars))}</span>`:''}</div><div class="ss-lines">${r.lines.map(l=>`<p>${esc(l)}</p>`).join('')}</div>${r.disc?`<p class="ss-disc">${esc(r.disc)}</p>`:''}</div></div>`).join('') : '<p class="ss-note">아직 등록된 후기가 없어요.</p>';
+document.getElementById('rvwList').innerHTML = REVIEWS.length ? REVIEWS.map((r,i) => `<div class="ss-item"><div class="ss-av">${String(i+1).padStart(2,'0')}</div><div><div class="ss-top"><span class="ss-name">익명의 클랜원</span><span class="ss-badge">✔ 인증된 클랜원</span>${r.stars?`<span class="ss-stars">${'★'.repeat(Math.min(5,r.stars))}</span>`:''}${r.date?`<span class="ss-date">${esc(r.date)}</span>`:''}</div><div class="ss-lines">${r.lines.map(l=>`<p>${esc(l)}</p>`).join('')}</div>${r.disc?`<p class="ss-disc">${esc(r.disc)}</p>`:''}</div></div>`).join('') : '<p class="ss-note">아직 등록된 후기가 없어요.</p>';
 document.addEventListener('contextmenu', e => e.preventDefault());
 }
 </script>
