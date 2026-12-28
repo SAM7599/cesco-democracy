@@ -596,8 +596,8 @@ footer .hq span{display:inline-block;margin-right:8px;padding:1px 8px;border:1px
   linear-gradient(90deg,rgba(110,200,255,.06) 1px,transparent 1px) 0 0/24px 100%,
   linear-gradient(180deg,rgba(10,26,52,.92),rgba(5,12,26,.95));
   box-shadow:0 0 0 1px rgba(0,0,0,.5),0 0 60px rgba(80,180,255,.25),0 30px 90px rgba(0,0,0,.6),inset 0 0 40px rgba(80,180,255,.08);backdrop-filter:blur(10px);padding:0 26px 22px}
-.box.se::before{content:"";position:absolute;left:0;right:0;top:-40%;height:40%;background:linear-gradient(180deg,transparent,rgba(120,210,255,.12),transparent);animation:scan 4.5s linear infinite;pointer-events:none}
-@keyframes scan{to{top:110%}}
+.box.se::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 0,rgba(120,210,255,.12) 50%,transparent 100%) 0 -200px/100% 200px no-repeat;animation:scan 4.5s linear infinite;pointer-events:none}
+@keyframes scan{to{background-position:0 calc(100% + 200px)}}
 .se-bar{margin:0 -26px 18px;padding:14px 20px 12px 42px;background:none;border-bottom:1px solid rgba(110,200,255,.3);color:#9fdcff;font:700 12px/1 Pretendard,sans-serif;letter-spacing:1.5px;text-shadow:0 0 10px rgba(110,200,255,.7)}
 .se-bar::after{display:none}
 .se-bar .dot{left:20px;background:#5ad1ff;box-shadow:0 0 10px #5ad1ff}
