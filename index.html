@@ -717,6 +717,9 @@ footer .hq span{display:inline-block;margin-right:8px;padding:1px 8px;border:1px
   .rvc-lines{padding-left:0}
 }
 </style>
+<style>
+.rvc-row+.rvc-row{border-top:1px dashed rgba(255,200,61,.2)}
+</style>
 <div class="bgm" id="bgm">
   <button id="bgmBtn" aria-label="소리 켜기/끄기">
     <svg class="off" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m23 9-6 6M17 9l6 6"/></svg>
@@ -904,6 +907,8 @@ new IntersectionObserver(es=>{const v=es[0].isIntersecting; if(v&&!run){run=true
 // ▼ 클랜원 후기 — 디스코드에서 받은 실제 후기만 추가해요 (모두 익명 표시)
 // 형식: { lines: ['한 줄', '한 줄'], stars: 5(없으면 0), date: '2026.12.28' }
 const REVIEWS = [
+  { lines: ['제 아내가 자기와 이 서버중 선택하라고 했죠. 아내가 그리울 겁니다.'],
+    stars: 5, date: '2026.12.29' },
   { lines: ['0.1인분도 1인분 만들어주시는 고수 항시 대기중',
             '헬다이버즈의 1부터 100까지 다 알려주는 세스코 민주주의 지부',
             '세스코 민주주의에 들어오고 헬다이버즈2가 즐거워졌습니다.',
