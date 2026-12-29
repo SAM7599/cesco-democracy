@@ -246,9 +246,12 @@ h2{font-size:clamp(30px,4vw,46px);font-weight:900;letter-spacing:-1px;line-heigh
 </style>
 <section id="reviews" class="blk" style="padding-top:30px;padding-bottom:30px">
   <div class="in">
-    <div class="dc rv">
-      <div class="dc-top"><span class="hash">#</span>클랜원-후기<small>클랜원이 직접 남긴 진짜 후기 · 보상 없이 자발적으로 작성 · 익명 표시</small></div>
-      <div class="dc-msgs" id="rvcList"></div>
+    <div class="rt rv">
+      <div class="rt-head"><b>클랜원 별점 · 후기</b><small>클랜원이 직접 남긴 진짜 후기 · 보상 없이 자발적으로 작성 · 익명 표시</small></div>
+      <div class="rt-body">
+        <div class="rt-sum" id="rtSum"></div>
+        <div class="rt-list" id="rvcList"></div>
+      </div>
     </div>
   </div>
 </section>
@@ -757,6 +760,31 @@ footer .hq span{display:inline-block;margin-right:8px;padding:1px 8px;border:1px
 <style>
 .cta .btn.join::before{display:none!important;animation:none!important}
 </style>
+<style>
+/* ===== 후기: 별점 리뷰 스타일 ===== */
+.rt{border:1px solid rgba(255,200,61,.28);border-radius:18px;overflow:hidden;background:linear-gradient(180deg,rgba(20,28,58,.75),rgba(8,12,26,.85));backdrop-filter:blur(12px);box-shadow:0 18px 50px rgba(0,0,0,.45);text-align:left}
+.rt-head{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:13px 20px;border-bottom:1px solid rgba(255,200,61,.2);background:linear-gradient(90deg,rgba(255,200,61,.14),rgba(255,200,61,.03))}
+.rt-head b{font-size:16px}
+.rt-head small{margin-left:auto;color:#aab2c8;font-size:12px}
+.rt-body{display:grid;grid-template-columns:230px 1fr}
+.rt-sum{padding:22px 20px;border-right:1px solid rgba(255,200,61,.18);text-align:center}
+.rt-avg{font-size:52px;font-weight:900;line-height:1;background:linear-gradient(180deg,#fff1c2,#ffc83d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rt-stars{color:var(--gold);font-size:20px;letter-spacing:3px;margin:6px 0 2px}
+.rt-cnt{color:#aab2c8;font-size:13px;margin-bottom:14px}
+.rt-bar{display:grid;grid-template-columns:22px 1fr 18px;gap:8px;align-items:center;font-size:12px;color:#aab2c8;margin:5px 0}
+.rt-bar i{height:7px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden;position:relative}
+.rt-bar i span{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#ffb81c,#ffe07a);border-radius:9px}
+.rt-list{padding:6px 20px}
+.rt-item{padding:16px 0;border-top:1px solid rgba(255,255,255,.07)}
+.rt-item:first-child{border-top:0}
+.rt-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:6px}
+.rt-top .s{color:var(--gold);font-size:17px;letter-spacing:2px}
+.rt-top .n{font-weight:700;font-size:14px}
+.rt-top .bd{font-size:10.5px;font-weight:700;color:var(--gold);border:1px solid rgba(255,200,61,.5);background:rgba(255,200,61,.12);padding:1px 6px;border-radius:3px}
+.rt-top .d{margin-left:auto;color:#8f98b3;font-size:12.5px}
+.rt-t{color:#e6e9f2;font-size:15.5px;line-height:1.65;white-space:pre-line}
+@media(max-width:700px){.rt-body{grid-template-columns:1fr}.rt-sum{border-right:0;border-bottom:1px solid rgba(255,200,61,.18);display:grid;grid-template-columns:auto 1fr;gap:4px 18px;align-items:center;text-align:left;padding:18px}.rt-sum .rt-bars{grid-column:2;grid-row:1/4}.rt-avg{font-size:44px}.rt-head small{margin-left:0;width:100%}.rt-list{padding:4px 16px}}
+</style>
 <div class="bgm" id="bgm">
   <button id="bgmBtn" aria-label="소리 켜기/끄기">
     <svg class="off" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m23 9-6 6M17 9l6 6"/></svg>
@@ -956,14 +984,14 @@ const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const box = document.getElementById('rvcList');
 if (!REVIEWS.length) document.getElementById('reviews').style.display = 'none';
 else {
-  const list = REVIEWS.slice().reverse();   // 채팅처럼 오래된 후기가 위, 최신 후기가 아래
-  let last = '';
-  box.innerHTML = list.map(r => {
-    const [y,m,d] = (r.date||'').split('.');
-    const day = r.date && r.date !== last ? `<div class="dc-day">${esc(y)}년 ${+m}월 ${+d}일</div>` : '';
-    last = r.date;
-    return `${day}<div class="dc-m"><div class="dc-av">익</div><div><div class="dc-n">익명의 클랜원<span class="bd">✔ 클랜원</span>${r.date?`<time>${esc(r.date)}</time>`:''}</div>${r.stars?`<div class="dc-st">${'★'.repeat(Math.min(5,r.stars))}</div>`:''}<div class="dc-t">${r.lines.map(esc).join('\n')}</div></div></div>`;
-  }).join('');
+  const rated = REVIEWS.filter(r => r.stars);
+  const avg = rated.length ? rated.reduce((t,r)=>t+r.stars,0)/rated.length : 0;
+  const cnt = n => rated.filter(r => r.stars === n).length;
+  const st = n => '★'.repeat(Math.round(n)) + '☆'.repeat(5-Math.round(n));
+  document.getElementById('rtSum').innerHTML =
+    `<div><div class="rt-avg">${avg.toFixed(1)}</div><div class="rt-stars">${st(avg)}</div><div class="rt-cnt">후기 ${REVIEWS.length}개</div></div>` +
+    `<div class="rt-bars">${[5,4,3,2,1].map(n=>`<div class="rt-bar"><span>${n}★</span><i><span style="width:${rated.length?cnt(n)/rated.length*100:0}%"></span></i><span>${cnt(n)}</span></div>`).join('')}</div>`;
+  box.innerHTML = REVIEWS.map(r => `<div class="rt-item"><div class="rt-top">${r.stars?`<span class="s">${st(r.stars)}</span>`:''}<span class="n">익명의 클랜원</span><span class="bd">✔ 클랜원</span>${r.date?`<span class="d">${esc(r.date)}</span>`:''}</div><div class="rt-t">${r.lines.map(esc).join('\n')}</div></div>`).join('');
 }
 }
 </script>
