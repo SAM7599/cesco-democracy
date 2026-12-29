@@ -689,6 +689,16 @@ footer .hq span{display:inline-block;margin-right:8px;padding:1px 8px;border:1px
 .fl.done{border:0;box-shadow:none;background:rgba(255,200,61,.10)}
 @media(max-width:900px){.flow{grid-template-columns:1fr;max-width:460px}.fl+.fl::before{left:50%;top:0;transform:translate(-50%,-50%) rotate(135deg)}.fl+.fl{border-top:1px solid rgba(255,255,255,.1)}}
 </style>
+<style>
+/* 가입 흐름 모바일 정렬 수정 */
+.flow>.fl{width:100%;max-width:none;justify-self:stretch;margin:0;box-sizing:border-box}
+@media(max-width:900px){
+  .flow{max-width:none;width:100%}
+  .flow>.fl{grid-template-columns:42px 1fr;padding:14px 16px}
+  .flow>.fl .fl-ic{width:42px;height:42px}
+  .flow>.fl+.fl::before{display:none}
+}
+</style>
 <div class="bgm" id="bgm">
   <button id="bgmBtn" aria-label="소리 켜기/끄기">
     <svg class="off" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m23 9-6 6M17 9l6 6"/></svg>
