@@ -199,7 +199,7 @@ h2{font-size:clamp(30px,4vw,46px);font-weight:900;letter-spacing:-1px;line-heigh
     </div>
     <div class="nick-alert rv">
       <div class="na-ico">!</div>
-      <div><b>가장 많이 놓치는 단계예요!</b><p>입장 후 <strong>3일 안에 닉네임 변경 신청</strong>이 없으면 유령회원으로 보고 <strong>영구 추방</strong>돼요. 실제로 이 단계를 놓쳐서 나가게 되는 신규 분들이 많아요. 입장하자마자 규칙 채널에서 바로 신청해 주세요.</p></div>
+      <div><b>가장 많이 놓치는 단계예요!</b><p>입장 후 <strong>3일 안에 닉네임 변경 신청</strong>이 없으면 유령회원으로 보고 <strong>영구 추방</strong>돼요. 실제로 이 단계를 놓쳐서 나가게 되는 신규 분들이 많아요. 입장하자마자 규칙 채널에서 바로 신청해 주세요.</p><p class="na-rule">📜 서버 규칙은 꼭 끝까지 읽어주세요. 규칙을 읽지 않아 생기는 불이익에 대해서는 책임지지 않아요.</p></div>
     </div>
   </div>
 </section>
@@ -642,6 +642,10 @@ footer .hq span{display:inline-block;margin-right:8px;padding:1px 8px;border:1px
 .box.se ul.soft li.warn::after{content:"!";color:#ff5a3c}
 @media(max-width:600px){.must-tag{position:static;display:inline-block;margin:36px 0 6px}.st.must .num{margin-top:-30px}}
 </style>
+<style>
+.nick-alert .na-rule{margin-top:8px;padding-top:8px;border-top:1px dashed rgba(255,110,80,.35);font-weight:700;color:#ffd2c7}
+.box .rule-note{margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(255,90,60,.12);border:1px solid rgba(255,110,80,.4);font-size:12.5px;font-weight:700;color:#ffcfc4;text-align:left}
+</style>
 <div class="bgm" id="bgm">
   <button id="bgmBtn" aria-label="소리 켜기/끄기">
     <svg class="off" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m23 9-6 6M17 9l6 6"/></svg>
@@ -668,6 +672,7 @@ footer .hq span{display:inline-block;margin-right:8px;padding:1px 8px;border:1px
       <li>가입신청서 작성 후 운영진 승인으로 입장해요.</li>
       <li class="warn">입장 후 <b>3일 안에 닉네임 변경 신청</b>은 필수예요. <em>놓치면 영구 추방돼요!</em></li>
     </ul>
+    <p class="rule-note">📜 입장 후 서버 규칙을 꼭 읽어주세요. 읽지 않아 생기는 불이익은 책임지지 않아요.</p>
     <div class="row">
       <button class="btn sub" id="cancel">다음에 할게요</button>
       <button class="btn main join" id="go"><span>좋아요, 합류할게요!</span><svg class="ja" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
