@@ -785,6 +785,12 @@ footer .hq span{display:inline-block;margin-right:8px;padding:1px 8px;border:1px
 .rt-t{color:#e6e9f2;font-size:15.5px;line-height:1.65;white-space:pre-line}
 @media(max-width:700px){.rt-body{grid-template-columns:1fr}.rt-sum{border-right:0;border-bottom:1px solid rgba(255,200,61,.18);display:grid;grid-template-columns:auto 1fr;gap:4px 18px;align-items:center;text-align:left;padding:18px}.rt-sum .rt-bars{grid-column:2;grid-row:1/4}.rt-avg{font-size:44px}.rt-head small{margin-left:0;width:100%}.rt-list{padding:4px 16px}}
 </style>
+<style>
+.rt{border-radius:20px;isolation:isolate}
+.rt-head{border-radius:20px 20px 0 0;padding:16px 22px;background:linear-gradient(90deg,rgba(255,200,61,.12),rgba(255,200,61,.02) 70%);border-bottom:1px solid rgba(255,200,61,.14)}
+.rt-head b{display:inline-flex;align-items:center;gap:8px}
+.rt-head b::before{content:"★";display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:rgba(255,200,61,.18);color:var(--gold);font-size:13px}
+</style>
 <div class="bgm" id="bgm">
   <button id="bgmBtn" aria-label="소리 켜기/끄기">
     <svg class="off" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m23 9-6 6M17 9l6 6"/></svg>
