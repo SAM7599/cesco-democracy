@@ -194,8 +194,12 @@ h2{font-size:clamp(30px,4vw,46px);font-weight:900;letter-spacing:-1px;line-heigh
     <h2>3단계면 정식 클랜원</h2>
     <div class="steps">
       <div class="st rv"><b class="num">1</b><em>STEP 1</em><h3>가입신청서 작성</h3><p>신청서를 작성하시면 운영진이 확인 후 승인해 드려요.</p></div>
-      <div class="st rv"><b class="num">2</b><em>STEP 2</em><h3>닉네임 변경 신청</h3><p>입장 후 규칙을 읽고 3일 이내에 닉네임 변경을 신청해 주세요.</p></div>
+      <div class="st rv must"><span class="must-tag">⚠ 필수 · 놓치면 영구 추방</span><b class="num">2</b><em>STEP 2</em><h3>닉네임 변경 신청</h3><p>입장 후 규칙을 읽고 <strong>3일 이내</strong>에 꼭 닉네임 변경을 신청해 주세요. 디스코드 닉네임을 그대로 쓰셔도 신청은 필수예요.</p></div>
       <div class="st rv"><b class="num">3</b><em>STEP 3</em><h3>1주일 수습 기간</h3><p>1주일 안에 클랜원과 한 번 이상 함께 플레이하시면 정식 클랜원이에요.</p></div>
+    </div>
+    <div class="nick-alert rv">
+      <div class="na-ico">!</div>
+      <div><b>가장 많이 놓치는 단계예요!</b><p>입장 후 <strong>3일 안에 닉네임 변경 신청</strong>이 없으면 유령회원으로 보고 <strong>영구 추방</strong>돼요. 실제로 이 단계를 놓쳐서 나가게 되는 신규 분들이 많아요. 입장하자마자 규칙 채널에서 바로 신청해 주세요.</p></div>
     </div>
   </div>
 </section>
@@ -619,6 +623,25 @@ footer .hq span{display:inline-block;margin-right:8px;padding:1px 8px;border:1px
 .box.se{overflow:hidden;max-height:none}
 @media(max-height:640px){.box.se{overflow-y:auto;max-height:94vh}}
 </style>
+<style>
+/* ===== 닉네임 변경 신청 강조 ===== */
+.st.must{border-color:rgba(255,110,80,.7);box-shadow:0 0 0 1px rgba(255,110,80,.25),0 14px 40px rgba(0,0,0,.35),0 0 30px rgba(255,90,60,.18)}
+.st.must .num{background:linear-gradient(135deg,#ffb199,#ff5a3c);box-shadow:0 0 0 6px #070b18,0 0 26px rgba(255,90,60,.6)}
+.st.must em{color:#ff8a6a}
+.must-tag{position:absolute;top:12px;right:12px;font:800 11px Pretendard,sans-serif;color:#ffd2c7;background:rgba(255,90,60,.2);border:1px solid rgba(255,110,80,.6);padding:3px 8px;border-radius:99px;animation:pulseTag 1.8s ease-in-out infinite}
+@keyframes pulseTag{50%{box-shadow:0 0 14px rgba(255,90,60,.6)}}
+.st strong,.nick-alert strong{color:#ffb39f}
+.nick-alert{display:flex;gap:16px;align-items:flex-start;margin-top:26px;padding:18px 22px;text-align:left;border-radius:14px;border:1.5px solid rgba(255,110,80,.6);background:linear-gradient(90deg,rgba(255,80,50,.16),rgba(255,80,50,.04))}
+.na-ico{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#ff5a3c;color:#fff;font:900 20px Pretendard,sans-serif;box-shadow:0 0 18px rgba(255,90,60,.6);animation:pulseTag 1.8s ease-in-out infinite}
+.nick-alert b{display:block;color:#ffd2c7;font-size:16px;margin-bottom:3px}
+.nick-alert p{color:#e8d6d1;font-size:15px;line-height:1.6}
+.box ul.soft li.warn{color:#ffe3dc}
+.box ul.soft li.warn b{color:#ffb39f}
+.box ul.soft li.warn em{display:block;font-style:normal;font-size:12.5px;font-weight:800;color:#ff8a6a;margin-top:2px}
+.box.se ul.soft li.warn::before{background:rgba(255,90,60,.18);border-color:rgba(255,110,80,.7);color:#ff8a6a}
+.box.se ul.soft li.warn::after{content:"!";color:#ff5a3c}
+@media(max-width:600px){.must-tag{position:static;display:inline-block;margin:36px 0 6px}.st.must .num{margin-top:-30px}}
+</style>
 <div class="bgm" id="bgm">
   <button id="bgmBtn" aria-label="소리 켜기/끄기">
     <svg class="off" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m23 9-6 6M17 9l6 6"/></svg>
@@ -643,7 +666,7 @@ footer .hq span{display:inline-block;margin-right:8px;padding:1px 8px;border:1px
     <ul class="soft">
       <li>만 19세 이상 성인만 함께해요.</li>
       <li>가입신청서 작성 후 운영진 승인으로 입장해요.</li>
-      <li>입장 후 3일 안에 닉네임 변경 신청은 필수예요.</li>
+      <li class="warn">입장 후 <b>3일 안에 닉네임 변경 신청</b>은 필수예요. <em>놓치면 영구 추방돼요!</em></li>
     </ul>
     <div class="row">
       <button class="btn sub" id="cancel">다음에 할게요</button>
