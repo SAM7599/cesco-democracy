@@ -653,7 +653,7 @@ footer .hq span{display:inline-block;margin-right:8px;padding:1px 8px;border:1px
 </style>
 <style>
 /* ===== 가입 흐름 (직관형) ===== */
-.flow{display:grid;grid-template-columns:1fr 34px 1fr 34px 1fr 34px 1fr;align-items:stretch;margin-top:44px}
+.flow{display:grid;grid-template-columns:1fr 20px 1fr 20px 1fr 20px 1fr;align-items:stretch;margin-top:44px}
 .fl{position:relative;text-align:center;padding:24px 14px 22px;border-radius:18px;border:1px solid rgba(255,255,255,.1);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.015));backdrop-filter:blur(10px);transition:transform .25s,border-color .25s}
 .fl:hover{transform:translateY(-4px);border-color:rgba(255,200,61,.45)}
 .fl-ic{width:58px;height:58px;margin:0 auto 12px;border-radius:16px;display:grid;place-items:center;background:rgba(255,200,61,.12);border:1px solid rgba(255,200,61,.4)}
@@ -670,9 +670,9 @@ footer .hq span{display:inline-block;margin-right:8px;padding:1px 8px;border:1px
 .fl.done .fl-ic svg{stroke:#1a1000}
 .fl.done .fl-when{background:var(--gold);color:#1a1000}
 .fl-arrow{display:grid;place-items:center}
-.fl-arrow::before{content:"";width:12px;height:12px;border-top:3px solid rgba(255,200,61,.7);border-right:3px solid rgba(255,200,61,.7);transform:rotate(45deg);animation:nudge 1.6s ease-in-out infinite}
+.fl-arrow::before{content:"";width:9px;height:9px;margin-left:-3px;border-top:3px solid rgba(255,200,61,.7);border-right:3px solid rgba(255,200,61,.7);transform:rotate(45deg);animation:nudge 1.6s ease-in-out infinite}
 @keyframes nudge{50%{transform:translateX(4px) rotate(45deg)}}
-@media(max-width:900px){.flow{grid-template-columns:1fr;gap:0;max-width:420px;margin-left:auto;margin-right:auto}.fl-arrow{height:30px}.fl-arrow::before{transform:rotate(135deg);animation:nudgeD 1.6s ease-in-out infinite}@keyframes nudgeD{50%{transform:translateY(4px) rotate(135deg)}}}
+@media(max-width:900px){.flow{grid-template-columns:1fr;gap:0;max-width:420px;margin-left:auto;margin-right:auto}.fl-arrow{height:20px}.fl-arrow::before{transform:rotate(135deg);animation:nudgeD 1.6s ease-in-out infinite}@keyframes nudgeD{50%{transform:translateY(4px) rotate(135deg)}}}
 </style>
 <div class="bgm" id="bgm">
   <button id="bgmBtn" aria-label="소리 켜기/끄기">
