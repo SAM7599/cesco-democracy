@@ -192,10 +192,15 @@ h2{font-size:clamp(30px,4vw,46px);font-weight:900;letter-spacing:-1px;line-heigh
   <div class="in">
     <div class="eyebrow">가입 방법</div>
     <h2>3단계면 정식 클랜원</h2>
-    <div class="steps">
-      <div class="st rv"><b class="num">1</b><em>STEP 1</em><h3>가입신청서 작성</h3><p>신청서를 작성하시면 운영진이 확인 후 승인해 드려요.</p></div>
-      <div class="st rv must"><span class="must-tag">⚠ 필수 · 놓치면 영구 추방</span><b class="num">2</b><em>STEP 2</em><h3>닉네임 변경 신청</h3><p>입장 후 <strong>서버 규칙을 꼭 읽고</strong> <strong>3일 이내</strong>에 닉네임 변경을 신청해 주세요. 디스코드 닉네임을 그대로 쓰셔도 신청은 필수예요.</p></div>
-      <div class="st rv"><b class="num">3</b><em>STEP 3</em><h3>1주일 수습 기간</h3><p>1주일 안에 클랜원과 한 번 이상 함께 플레이하시면 정식 클랜원이에요.</p></div>
+    <p class="desc" style="margin:0 auto">순서대로 따라오시면 금방이에요.</p>
+    <div class="flow">
+      <div class="fl rv"><div class="fl-ic"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></div><span class="fl-when">지금 바로</span><h3>가입신청서 작성</h3><p>운영진이 확인 후 승인해 드려요</p></div>
+      <div class="fl-arrow" aria-hidden="true"></div>
+      <div class="fl rv must"><div class="fl-ic"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></div><span class="fl-when">입장 후 3일 안 · 필수</span><h3>닉네임 변경 신청</h3><p>서버 규칙을 꼭 읽고 신청해 주세요</p></div>
+      <div class="fl-arrow" aria-hidden="true"></div>
+      <div class="fl rv"><div class="fl-ic"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3M15.5 12h.01M18 13.5h.01"/></svg></div><span class="fl-when">1주일 안</span><h3>함께 한 판 플레이</h3><p>클랜원과 한 번 이상 함께 (채팅은 제외)</p></div>
+      <div class="fl-arrow" aria-hidden="true"></div>
+      <div class="fl rv done"><div class="fl-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="15" r="6"/><path d="M8.5 9.5 6 2h4l2 5 2-5h4l-2.5 7.5"/><path d="m12 12.5.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2-1.45-1.4 2-.3z"/></svg></div><span class="fl-when">완료!</span><h3>정식 클랜원</h3><p>환영합니다, 헬다이버님</p></div>
     </div>
     <p class="nick-mini">⚠ 입장 후 3일 안에 닉네임 변경 신청이 없으면 영구 추방돼요. 규칙을 읽지 않아 생기는 불이익은 책임지지 않아요.</p>
   </div>
@@ -645,6 +650,29 @@ footer .hq span{display:inline-block;margin-right:8px;padding:1px 8px;border:1px
 </style>
 <style>
 .nick-mini{margin-top:18px;text-align:center;font-size:13px;color:#d9a99c}
+</style>
+<style>
+/* ===== 가입 흐름 (직관형) ===== */
+.flow{display:grid;grid-template-columns:1fr 34px 1fr 34px 1fr 34px 1fr;align-items:stretch;margin-top:44px}
+.fl{position:relative;text-align:center;padding:24px 14px 22px;border-radius:18px;border:1px solid rgba(255,255,255,.1);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.015));backdrop-filter:blur(10px);transition:transform .25s,border-color .25s}
+.fl:hover{transform:translateY(-4px);border-color:rgba(255,200,61,.45)}
+.fl-ic{width:58px;height:58px;margin:0 auto 12px;border-radius:16px;display:grid;place-items:center;background:rgba(255,200,61,.12);border:1px solid rgba(255,200,61,.4)}
+.fl-ic svg{width:28px;height:28px;fill:none;stroke:var(--gold);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.fl-when{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:800;color:var(--gold);background:rgba(255,200,61,.1);border:1px solid rgba(255,200,61,.3)}
+.fl h3{font-size:18px;font-weight:800;margin:10px 0 4px}
+.fl p{font-size:13.5px;color:#aab2c8;line-height:1.5}
+.fl.must{border-color:rgba(255,120,90,.6);background:linear-gradient(180deg,rgba(255,90,60,.12),rgba(255,90,60,.03))}
+.fl.must .fl-ic{background:rgba(255,90,60,.15);border-color:rgba(255,120,90,.6)}
+.fl.must .fl-ic svg{stroke:#ff8a6a}
+.fl.must .fl-when{color:#ffb39f;background:rgba(255,90,60,.15);border-color:rgba(255,120,90,.55)}
+.fl.done{border-color:rgba(255,200,61,.6);background:linear-gradient(180deg,rgba(255,200,61,.18),rgba(255,200,61,.04));box-shadow:0 0 30px rgba(255,200,61,.15)}
+.fl.done .fl-ic{background:linear-gradient(135deg,#ffe07a,#ffb81c);border:0}
+.fl.done .fl-ic svg{stroke:#1a1000}
+.fl.done .fl-when{background:var(--gold);color:#1a1000}
+.fl-arrow{display:grid;place-items:center}
+.fl-arrow::before{content:"";width:12px;height:12px;border-top:3px solid rgba(255,200,61,.7);border-right:3px solid rgba(255,200,61,.7);transform:rotate(45deg);animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(4px) rotate(45deg)}}
+@media(max-width:900px){.flow{grid-template-columns:1fr;gap:0;max-width:420px;margin-left:auto;margin-right:auto}.fl-arrow{height:30px}.fl-arrow::before{transform:rotate(135deg);animation:nudgeD 1.6s ease-in-out infinite}@keyframes nudgeD{50%{transform:translateY(4px) rotate(135deg)}}}
 </style>
 <div class="bgm" id="bgm">
   <button id="bgmBtn" aria-label="소리 켜기/끄기">
