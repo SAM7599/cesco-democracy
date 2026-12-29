@@ -739,6 +739,21 @@ footer .hq span{display:inline-block;margin-right:8px;padding:1px 8px;border:1px
 .dc-t{color:#dbdee1;font-size:15px;line-height:1.6;white-space:pre-line}
 @media(max-width:600px){.dc-top small{margin-left:0;width:100%}.dc-m{grid-template-columns:34px 1fr;gap:10px;padding:6px 12px}.dc-av{width:34px;height:34px}.dc-t{font-size:14.5px}}
 </style>
+<style>
+/* 후기 채팅: 사이트 색감에 맞춤 */
+.dc{background:linear-gradient(180deg,rgba(20,28,58,.75),rgba(8,12,26,.85));backdrop-filter:blur(12px);border:1px solid rgba(255,200,61,.28);border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.dc-top{background:linear-gradient(90deg,rgba(255,200,61,.14),rgba(255,200,61,.03));border-bottom:1px solid rgba(255,200,61,.22);color:#f3f5fb}
+.dc-top .hash{color:var(--gold)}
+.dc-top small{color:#aab2c8}
+.dc-day{color:#c9a74a}
+.dc-day::before,.dc-day::after{background:linear-gradient(90deg,transparent,rgba(255,200,61,.3),transparent)}
+.dc-m:hover{background:rgba(255,200,61,.05)}
+.dc-av{box-shadow:0 0 0 2px rgba(255,200,61,.35),0 0 14px rgba(255,200,61,.3)}
+.dc-n{color:#f3f5fb}
+.dc-n .bd{background:rgba(255,200,61,.15);border:1px solid rgba(255,200,61,.5);color:var(--gold)}
+.dc-n time{color:#8f98b3}
+.dc-t{color:#dfe3ee}
+</style>
 <div class="bgm" id="bgm">
   <button id="bgmBtn" aria-label="소리 켜기/끄기">
     <svg class="off" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m23 9-6 6M17 9l6 6"/></svg>
