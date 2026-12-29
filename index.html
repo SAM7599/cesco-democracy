@@ -673,6 +673,22 @@ footer .hq span{display:inline-block;margin-right:8px;padding:1px 8px;border:1px
 @keyframes nudge{50%{transform:translateX(4px) rotate(45deg)}}
 @media(max-width:900px){.flow{grid-template-columns:1fr;gap:0;max-width:420px;margin-left:auto;margin-right:auto}.fl-arrow{height:20px}.fl-arrow::before{transform:rotate(135deg);animation:nudgeD 1.6s ease-in-out infinite}@keyframes nudgeD{50%{transform:translateY(4px) rotate(135deg)}}}
 </style>
+<style>
+/* ===== 가입 흐름: 하나로 이어진 컴팩트 바 ===== */
+.flow{grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:30px;border:1px solid rgba(255,255,255,.12);border-radius:18px;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));backdrop-filter:blur(10px)}
+.fl-arrow{display:none}
+.fl{display:grid;grid-template-columns:44px 1fr;grid-template-rows:auto auto auto;column-gap:12px;align-items:center;text-align:left;padding:16px 18px 16px 18px;border:0;border-radius:0;background:none;backdrop-filter:none;position:relative}
+.fl:hover{transform:none;background:rgba(255,255,255,.03)}
+.fl+.fl::before{content:"";position:absolute;left:-1px;top:50%;width:14px;height:14px;transform:translate(-50%,-50%) rotate(45deg);border-top:1px solid rgba(255,255,255,.14);border-right:1px solid rgba(255,255,255,.14);background:#0c1120;z-index:1}
+.fl-ic{grid-row:1/4;width:44px;height:44px;margin:0;border-radius:12px}
+.fl-ic svg{width:22px;height:22px}
+.fl-when{justify-self:start;font-size:11px;padding:2px 8px}
+.fl h3{font-size:16px;margin:4px 0 1px}
+.fl p{font-size:12.5px}
+.fl.must{border:0;background:rgba(255,90,60,.08)}
+.fl.done{border:0;box-shadow:none;background:rgba(255,200,61,.10)}
+@media(max-width:900px){.flow{grid-template-columns:1fr;max-width:460px}.fl+.fl::before{left:50%;top:0;transform:translate(-50%,-50%) rotate(135deg)}.fl+.fl{border-top:1px solid rgba(255,255,255,.1)}}
+</style>
 <div class="bgm" id="bgm">
   <button id="bgmBtn" aria-label="소리 켜기/끄기">
     <svg class="off" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m23 9-6 6M17 9l6 6"/></svg>
