@@ -409,7 +409,7 @@ h2{background:linear-gradient(180deg,#fff,#c9d2ea);-webkit-background-clip:text;
 
 /* 등장 애니메이션 */
 .rv{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
-.rv.in{opacity:1;transform:none}
+.rv.shown{opacity:1;transform:none}
 
 /* 합류 배너 */
 .cta{background:linear-gradient(120deg,#ffb000,#ffd76a,#ffb000);background-size:200% 200%;animation:ctaflow 8s ease infinite;box-shadow:0 30px 80px rgba(255,176,0,.25)}
@@ -904,7 +904,7 @@ const still=false;
 const dr=()=>{x.clearRect(0,0,c.width,c.height);for(const p of S){if(!still){p.y+=p.s;p.t+=.02;if(p.y>c.height){p.y=0;p.x=Math.random()*c.width}}x.globalAlpha=.45+Math.sin(p.t)*.35;x.fillStyle=p.r>1.2?'#ffe28a':'#fff';x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()}if(!still)requestAnimationFrame(dr)};
 addEventListener('resize',rs);rs();dr();
 // 등장 애니메이션
-const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}}),{threshold:.12});
+const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('shown');ro.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>ro.observe(el));
 // 카드 빛 따라오기
 document.querySelectorAll('.f').forEach(f=>f.addEventListener('pointermove',e=>{const r=f.getBoundingClientRect();f.style.setProperty('--mx',(e.clientX-r.left)+'px');f.style.setProperty('--my',(e.clientY-r.top)+'px')}));
