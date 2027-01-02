@@ -221,13 +221,15 @@ h2{font-size:clamp(30px,4vw,46px);font-weight:900;letter-spacing:-1px;line-heigh
 .farm figcaption{padding:14px 18px;color:#c9cfe0;font-size:15px;line-height:1.6;text-align:center}
 .farm figcaption b{color:var(--gold)}
 .farm figcaption small{display:block;margin-top:4px;color:#8f98b3;font-size:13px}
+.farm figcaption,.staff p{word-break:keep-all}
+@media(max-width:640px){.farm{max-width:340px;margin-top:16px}.farm figcaption{font-size:14px;padding:12px 14px}.farm figcaption small{font-size:12.5px}}
 </style>
 <section id="farm" class="blk" style="padding-top:40px;padding-bottom:10px">
   <div class="in" style="text-align:center">
     <div class="eyebrow">실제 플레이 기록</div>
     <h2>함께하면 이만큼 파밍해요</h2>
     <figure class="farm rv">
-      <img src="farming.jpg" alt="실제 임무 완료 화면 - 샘플 파밍 기록" loading="lazy">
+      <picture><source media="(max-width:640px)" srcset="farming-m.jpg"><img src="farming.jpg" alt="실제 임무 완료 화면 - 샘플 파밍 기록" loading="lazy"></picture>
       <figcaption>샘플을 최대로 많이 모으면 <b>한 판에 이 정도까지</b> 파밍할 수 있어요.<small>물론 매판 이렇게 나오진 않아요. 보통은 20개 정도가 평균이에요.</small></figcaption>
     </figure>
   </div>
