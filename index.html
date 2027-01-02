@@ -263,6 +263,29 @@ h2{font-size:clamp(30px,4vw,46px);font-weight:900;letter-spacing:-1px;line-heigh
 </section>
 
 <style>
+/* ===== 운영진 소개 ===== */
+.staff{display:flex;align-items:center;gap:18px;max-width:560px;margin:8px auto 0;padding:18px 22px;border-radius:16px;background:linear-gradient(135deg,rgba(255,200,61,.10),rgba(255,255,255,.03));border:1px solid rgba(255,200,61,.35);box-shadow:0 14px 40px rgba(0,0,0,.35);text-align:left}
+.staff img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);box-shadow:0 0 18px rgba(255,200,61,.35);flex:none}
+.staff .nm{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.staff .nm b{font:700 20px Oswald,Pretendard,sans-serif;letter-spacing:1px;color:#f3f5fb}
+.staff .nm span{font:700 11px Pretendard,sans-serif;color:#111;background:linear-gradient(90deg,#ffc83d,#ffd85c);padding:3px 9px;border-radius:99px}
+.staff p{margin:6px 0 0;color:#c9cfe0;font-size:14.5px;line-height:1.6}
+@media(max-width:560px){.staff{gap:14px;padding:16px}.staff img{width:54px;height:54px}.staff p{font-size:14px}}
+</style>
+<section id="staff" class="blk" style="padding-top:30px;padding-bottom:10px">
+  <div class="in" style="text-align:center">
+    <div class="eyebrow">운영진 소개</div>
+    <div class="staff rv">
+      <img src="logo.jpg" alt="" loading="lazy">
+      <div>
+        <div class="nm"><b>SAM_7599</b><span>클랜장</span></div>
+        <p>세스코 민주주의 지부를 직접 운영하고 있어요. 궁금한 점이 있거나 수습기간 중 사정이 생기면 편하게 DM 주세요.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
 /* ===== 클랜원 후기 (컴팩트) ===== */
 .rvc{margin-top:8px;border:1.5px solid rgba(255,200,61,.5);border-radius:10px;overflow:hidden;background:linear-gradient(180deg,#11151c,#0a0c11);box-shadow:0 14px 40px rgba(0,0,0,.4)}
 .rvc-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:9px 18px;background:linear-gradient(90deg,#ffc83d,#ffd85c);color:#111;font:700 12px/1.3 Oswald,Pretendard,sans-serif;letter-spacing:1.5px}
